@@ -868,6 +868,20 @@ html .brand-film-hero.video-on .brand-film-video { opacity: 1; }
     /* 12/01 회장님: 영상 폭을 위 비전 칸 지도(회색 칸)와 똑같이, 왼쪽 줄 맞춤 · 오른쪽은 비워 둠(나중에 채울 자리) */
     html .brand-film-wrap .container { width: auto; max-width: 1440px; padding: 0 var(--og-pad); }
     html .brand-film-hero { width: calc((min(100%, 1440px) - 2 * var(--og-pad) - 48px) * 2 / 3); max-width: none; margin: 0 0 0 calc((100% - min(100%, 1440px)) / 2 + var(--og-pad)); }
+    /* 12/01 회장님: 비워 둔 오른쪽에 비전 칸과 똑같은 모양으로 글 (영상 2 : 글 1, 사이 48) */
+    html .brand-film-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 48px; align-items: center; max-width: 1440px; margin: 0 auto; padding: 0 var(--og-pad); box-sizing: border-box; }
+    html .brand-film-row .brand-film-hero { width: 100%; margin: 0; }
+}
+/* 브랜드 영상 옆 글: 불꽃 아이콘 + 비전 칸과 같은 회색 선 · 글자 */
+html .brand-film-text .vd-iconrow + .vd-head { padding-top: 22px; border-top: 1px solid #E6E6E6; }
+html .brand-film-text .vd-iconrow .bf-flame { width: 60px; height: 92px; margin: 0; }
+html .bf-flicker { transform-box: fill-box; transform-origin: 50% 100%; animation: bfFlicker 2.6s ease-in-out infinite; }
+@keyframes bfFlicker { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(0.97, 1.04); } 60% { transform: scale(1.02, 0.97); } }
+@media (prefers-reduced-motion: reduce) { html .bf-flicker { animation: none; } }
+@media (max-width: 900px) {
+    html .brand-film-text { padding: 28px var(--og-pad) 56px; }
+    html .brand-film-text .vd-iconrow .bf-flame { width: 50px; height: 76px; }
+    html .brand-film-text .vd-p br { display: inline; }
 }
 /* 네모 체크 표시가 글자보다 3px쯤 낮아 보여서 위로 올림 — 체크와 글자가 한 줄에 놓여 보이게 (11/21 아내분 요청) */
 html .svc-check li::before { margin-top: calc((1lh - 15px) / 2 - 3px); }

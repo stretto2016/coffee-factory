@@ -2019,7 +2019,7 @@ a.manual-page:hover { transform: translateY(-3px); }
     <!-- Origin 풍 테마 (미리보기 검토 중). 아래 한 줄을 지우면 예전 모습으로, theme-lacabra.css 로 바꾸면 La Cabra 시안으로 -->
     <link rel="stylesheet" href="finder-game.css?v=17">
     <link rel="stylesheet" href="cafe-game.css?v=5">
-    <link rel="stylesheet" href="theme-origin.css?v=20261201c"><!-- 테마를 고치면 v= 뒤를 바꿔 옛 파일 캐시를 막는다 -->
+    <link rel="stylesheet" href="theme-origin.css?v=20261201d"><!-- 테마를 고치면 v= 뒤를 바꿔 옛 파일 캐시를 막는다 -->
     <!-- 미리보기 화면에 Vercel 도구(INP Issue 같은 알림 상자)가 뜨지 않게 숨김 — 실제 사이트에는 원래 없는 것 (11/21 아내분 요청) -->
     <style>vercel-live-feedback, #vercel-live-feedback, [data-vercel-toolbar], vercel-toolbar { display: none !important; }</style>
 </head>
@@ -2356,9 +2356,18 @@ a.manual-page:hover { transform: translateY(-3px); }
     <!-- 브랜드 영상: 브랜드 이야기를 다 읽은 뒤 맨 끝에 메인 화면처럼 가로 가득, 소리 없이 저절로 재생 (11/22 아내분 요청) -->
     <section class="brand-film-wrap" id="brand-film" data-page="brand">
         <div class="container"><span class="section-subtitle box-label">Brand Film</span></div>
+        <!-- 12/01 회장님: 위 비전 칸처럼 영상 오른쪽에 불꽃 아이콘 + 글 -->
+        <div class="brand-film-row">
         <div class="brand-film-hero" id="brandFilmBox">
             <iframe class="brand-film-video" id="brandFilmVideo" title="스트레토 커피 팩토리 브랜드 영상"
                     allow="autoplay; encrypted-media" frameborder="0" tabindex="-1" aria-hidden="true"></iframe>
+        </div>
+        <div class="vd-text brand-film-text">
+            <div class="vd-iconrow"><svg class="vd-icon bf-flame" viewBox="27 13 46 70" aria-hidden="true"><g class="bf-flicker"><path d="M50 14 C56 30 72 38 72 60 A22 22 0 0 1 28 60 C28 48 34 42 38 34 C40 44 44 48 48 48 C46 36 46 24 50 14Z" fill="#CFCFCF"/><path d="M50 52 C54 60 60 63 60 70 A10 10 0 0 1 40 70 C40 64 46 60 50 52Z" fill="#fff"/></g></svg></div>
+            <h4 class="vd-head">불꽃 하나로 시작되는 스트레토의 이야기</h4>
+            <p class="vd-p">로스터기가 점화되고 <br>생두가 원두가 되고 <br>원두가 커피 한 잔이 되는 모든 순간</p>
+            <p class="vd-p">영상으로 만나보세요.</p>
+        </div>
         </div>
     </section>
 
