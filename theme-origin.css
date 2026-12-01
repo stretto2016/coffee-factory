@@ -1221,6 +1221,8 @@ html .vd-iconrow { display: flex; align-items: center; gap: 22px; margin: 0 0 22
 html .vd-iconrow .vd-icon { margin: 0 0 0 -6px; flex: none; }
 html .vd-mini { display: block; width: 200px; height: auto; aspect-ratio: 2160 / 1100; object-fit: cover; }
 @media (max-width: 900px) { html .vd-mini { width: 160px; } html .vd-album { min-height: 220px; } }
+/* 비전 세계 지도 칸: 브랜드 영상과 같은 둥근 모서리 24, 컴퓨터 화면만 (12/1 회장님 요청) */
+@media (min-width: 901px) { html .vd-album { border-radius: 24px; overflow: hidden; } }
 html .vd--1 .vd-iconrow + .vd-head { padding-top: 22px; border-top: 1px solid #E6E6E6; }
 
 /* 창업 매뉴얼 네 칸 이름: 16으로, 노트 아이콘은 글자 높이에 맞춰 같은 줄 가운데 (11/23 회장님 요청) */
