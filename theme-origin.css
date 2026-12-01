@@ -859,6 +859,13 @@ html .brand-film-wrap { padding: 0 !important; }
 html .brand-film-hero { position: relative; overflow: hidden; width: 100%; height: clamp(460px, 56vw, 760px); background: #111; }
 html .brand-film-video { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: max(100%, calc(clamp(460px, 56vw, 760px) * 16 / 9)); height: max(56.25vw, clamp(460px, 56vw, 760px)); border: 0; pointer-events: none; opacity: 0; transition: opacity .8s ease; }
 html .brand-film-hero.video-on .brand-film-video { opacity: 1; }
+/* 브랜드 영상: 컴퓨터 화면에서는 가로 가득 대신 가운데 둥근 모서리 영상으로 작게 (12/01 회장님 요청 · 휴대폰은 그대로) */
+@media (min-width: 901px) {
+    html .brand-film-wrap { padding-bottom: 96px !important; }
+    html .brand-film-wrap .container { width: calc(100% - 2 * var(--og-pad)); max-width: 880px; padding: 0; margin: 0 auto; }
+    html .brand-film-hero { width: calc(100% - 2 * var(--og-pad)); max-width: 880px; height: auto; aspect-ratio: 16 / 9; margin: 0 auto; border-radius: 24px; }
+    html .brand-film-video { top: 0; left: 0; transform: none; width: 100%; height: 100%; }
+}
 /* 네모 체크 표시가 글자보다 3px쯤 낮아 보여서 위로 올림 — 체크와 글자가 한 줄에 놓여 보이게 (11/21 아내분 요청) */
 html .svc-check li::before { margin-top: calc((1lh - 15px) / 2 - 3px); }
 html #cs-services .svc-check li::before { margin-top: calc((1lh - 4px) / 2 - 1px); }
