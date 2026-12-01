@@ -874,13 +874,15 @@ html .brand-film-hero.video-on .brand-film-video { opacity: 1; }
 }
 /* 브랜드 영상 옆 글: 불꽃 아이콘 + 비전 칸과 같은 회색 선 · 글자 */
 html .brand-film-text .vd-iconrow + .vd-head { padding-top: 22px; border-top: 1px solid #E6E6E6; }
-html .brand-film-text .vd-iconrow .bf-flame { width: 60px; height: 92px; margin: 0; }
+html .brand-film-text .vd-iconrow { min-height: 92px; }
+html .brand-film-text .vd-iconrow .bf-flame { width: 46px; height: 70px; margin: 0; } /* 12/01 회장님: 위 비전 그림과 비슷한 크기로 줄임 */
 html .bf-flicker { transform-box: fill-box; transform-origin: 50% 100%; animation: bfFlicker 2.6s ease-in-out infinite; }
 @keyframes bfFlicker { 0%, 100% { transform: scale(1, 1); } 30% { transform: scale(0.97, 1.04); } 60% { transform: scale(1.02, 0.97); } }
 @media (prefers-reduced-motion: reduce) { html .bf-flicker { animation: none; } }
 @media (max-width: 900px) {
     html .brand-film-text { padding: 28px var(--og-pad) 56px; }
-    html .brand-film-text .vd-iconrow .bf-flame { width: 50px; height: 76px; }
+    html .brand-film-text .vd-iconrow { min-height: 76px; }
+    html .brand-film-text .vd-iconrow .bf-flame { width: 38px; height: 58px; }
     html .brand-film-text .vd-p br { display: inline; }
 }
 /* 네모 체크 표시가 글자보다 3px쯤 낮아 보여서 위로 올림 — 체크와 글자가 한 줄에 놓여 보이게 (11/21 아내분 요청) */
