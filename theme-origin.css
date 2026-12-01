@@ -865,6 +865,9 @@ html .brand-film-hero.video-on .brand-film-video { opacity: 1; }
     html .brand-film-wrap .container { width: calc(100% - 2 * var(--og-pad)); max-width: 880px; padding: 0; margin: 0 auto; }
     html .brand-film-hero { width: calc(100% - 2 * var(--og-pad)); max-width: 880px; height: auto; aspect-ratio: 16 / 9; margin: 0 auto; border-radius: 24px; }
     html .brand-film-video { top: 0; left: 0; transform: none; width: 100%; height: 100%; }
+    /* 12/01 회장님: 영상 폭을 위 비전 칸 지도(회색 칸)와 똑같이, 왼쪽 줄 맞춤 · 오른쪽은 비워 둠(나중에 채울 자리) */
+    html .brand-film-wrap .container { width: auto; max-width: 1440px; padding: 0 var(--og-pad); }
+    html .brand-film-hero { width: calc((min(100%, 1440px) - 2 * var(--og-pad) - 48px) * 2 / 3); max-width: none; margin: 0 0 0 calc((100% - min(100%, 1440px)) / 2 + var(--og-pad)); }
 }
 /* 네모 체크 표시가 글자보다 3px쯤 낮아 보여서 위로 올림 — 체크와 글자가 한 줄에 놓여 보이게 (11/21 아내분 요청) */
 html .svc-check li::before { margin-top: calc((1lh - 15px) / 2 - 3px); }
