@@ -4462,7 +4462,7 @@ a.manual-page:hover { transform: translateY(-3px); }
   .st-tip.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
   .st-tip-t { display: block; font-size: 15px; font-weight: 700; line-height: 1.35; white-space: nowrap; }
   .st-tip-s { display: flex; align-items: center; gap: 7px; margin-top: 3px; font-size: 13px; color: #6b6b6b; line-height: 1.35; white-space: nowrap; }
-  .st-tip-s::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #2fb35a; flex-shrink: 0; }
+  .st-tip-s::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #2fb35a; flex-shrink: 0; transform: translateY(-2px); } /* 12/2 회장님: 초록 점을 한글 글자 높이 정가운데로 */
   .st-tip-x {
     position: absolute; top: -8px; left: -8px;
     width: 22px; height: 22px; flex-shrink: 0; padding: 0; border: none; border-radius: 50%;
@@ -4528,6 +4528,7 @@ a.manual-page:hover { transform: translateY(-3px); }
     .st-tip { right: 16px; bottom: 16px; gap: 10px; padding: 0 20px 0 18px; max-width: calc(100vw - 32px); }
     .st-tip-t { font-size: 14px; }
     .st-tip-s { font-size: 12px; }
+    .st-tip-s::before { transform: translateY(-1.5px); }
   }
 </style>
 <div id="stChat">
