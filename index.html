@@ -4447,10 +4447,12 @@ a.manual-page:hover { transform: translateY(-3px); }
   #stChatFab svg { width: 30px; height: 30px; flex-shrink: 0; }
   /* 상담 버튼과 한 덩어리로 붙은 말풍선: 동그라미 버튼이 말풍선 오른쪽 끝에 들어감 (닫으면 그 방문 동안 다시 안 뜸) */
   #stChatFab { z-index: 9999; }
+  /* 동그라미 버튼은 숨기고 회색 칸 하나만 상담 버튼으로 씀. 방문자가 회색 칸을 X로 닫았을 때만 동그라미가 대신 나타남 */
+  #stChat:not(.tip-off) #stChatFab { display: none; }
   .st-tip {
     position: fixed; right: 22px; bottom: 22px; z-index: 9998;
     display: flex; align-items: center; gap: 14px;
-    min-height: 56px; padding: 0 70px 0 22px; border-radius: 28px;
+    min-height: 56px; padding: 0 24px 0 22px; border-radius: 28px;
     background: rgba(236, 236, 236, 0.96); color: #111;
     box-shadow: 0 4px 18px rgba(0,0,0,0.14);
     cursor: pointer;
@@ -4523,7 +4525,7 @@ a.manual-page:hover { transform: translateY(-3px); }
   @media (max-width: 480px) {
     .st-panel { right: 8px; bottom: 84px; width: calc(100vw - 16px); height: calc(100vh - 110px); }
     #stChatFab { right: 16px; bottom: 16px; }
-    .st-tip { right: 16px; bottom: 16px; gap: 10px; padding: 0 66px 0 18px; max-width: calc(100vw - 32px); }
+    .st-tip { right: 16px; bottom: 16px; gap: 10px; padding: 0 20px 0 18px; max-width: calc(100vw - 32px); }
     .st-tip-t { font-size: 14px; }
     .st-tip-s { font-size: 12px; }
   }
@@ -4696,24 +4698,27 @@ a.manual-page:hover { transform: translateY(-3px); }
 
   // 말풍선: 잠깐 뒤 부드럽게 나타나고, X를 누르거나 상담을 열면 이번 방문 동안은 다시 안 뜸
   const TIP = 'stretto_chat_tip_closed';
-  function hideTip() { $('stChatTip').classList.remove('show'); try { sessionStorage.setItem(TIP, '1'); } catch (e) {} }
+  function hideTip() { $('stChatTip').classList.remove('show'); $('stChat').classList.add('tip-off'); try { sessionStorage.setItem(TIP, '1'); } catch (e) {} }
   let tipClosed = false; try { tipClosed = sessionStorage.getItem(TIP) === '1'; } catch (e) {}
+  if (tipClosed) $('stChat').classList.add('tip-off');
+  // 상담창을 닫으면 회색 칸이 다시 나타남 (X로 닫은 경우는 동그라미 버튼이 남음)
+  function showTipAgain() { if (!$('stChat').classList.contains('tip-off')) $('stChatTip').classList.add('show'); }
   if (!tipClosed) setTimeout(() => { if (!open) $('stChatTip').classList.add('show'); }, 1200);
   $('stChatTipX').addEventListener('click', (e) => { e.stopPropagation(); hideTip(); });
   $('stChatTip').addEventListener('click', () => { if (!open) $('stChatFab').click(); });
   $('stChatTip').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); if (!open) $('stChatFab').click(); } });
 
   $('stChatFab').addEventListener('click', () => {
-    hideTip();
     open = !open;
     $('stChatPanel').classList.toggle('open', open);
+    if (open) $('stChatTip').classList.remove('show'); else showTipAgain();
     if (open) {
       ensureAuth(); // 상담 열 때 익명 로그인 보장
       unread = 0; updateBadge();
       if (started) { subscribe(); setTimeout(() => $('stInput') && $('stInput').focus(), 50); }
     }
   });
-  $('stChatClose').addEventListener('click', () => { open = false; $('stChatPanel').classList.remove('open'); resetPanelLayout(); });
+  $('stChatClose').addEventListener('click', () => { open = false; $('stChatPanel').classList.remove('open'); resetPanelLayout(); showTipAgain(); });
   $('stStart').addEventListener('click', startRoom);
   $('stSend').addEventListener('click', sendMsg);
   $('stInput').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) sendMsg(); });
