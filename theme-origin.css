@@ -272,7 +272,7 @@ html #wholesale .section-header > div[style*="border"] { background: transparent
 /* 푸터는 index.html 의 .site-footer (Origin 구성, 연회색) 를 그대로 쓴다 */
 
 /* ---------- 1:1 상담 버튼 ---------- */
-html #stChatFab { background: var(--og-brand); color: var(--og-brand-ink); border-radius: 40px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); }
+html #stChatFab { background: var(--og-brand); color: var(--og-brand-ink); border-radius: 50%; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); }
 
 /* ---------- 중간 화면 ---------- */
 @media (max-width: 1100px) and (min-width: 769px) {

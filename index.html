@@ -4435,16 +4435,38 @@ a.manual-page:hover { transform: translateY(-3px); }
   #stChat * { box-sizing: border-box; }
   #stChatFab {
     position: fixed; right: 22px; bottom: 22px; z-index: 9998;
-    display: flex; align-items: center; gap: 8px;
-    padding: 13px 20px; border-radius: 28px; border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    width: 56px; height: 56px; padding: 0; border-radius: 50%; border: none; cursor: pointer;
     background: #ffffff; color: #111;
-    font-size: 0.95rem; font-weight: 600; font-family: inherit;
+    font-family: inherit;
     box-shadow: 0 4px 20px rgba(0,0,0,0.35);
     transition: transform .15s;
   }
   #stChatFab:hover { transform: translateY(-1px); }
   #stChatFab:active { transform: scale(0.96); }
-  #stChatFab svg { width: 18px; height: 18px; flex-shrink: 0; }
+  #stChatFab svg { width: 30px; height: 30px; flex-shrink: 0; }
+  /* 상담 버튼 위 말풍선 (닫으면 그 방문 동안 다시 안 뜸) */
+  .st-tip {
+    position: fixed; right: 22px; bottom: 90px; z-index: 9998;
+    display: flex; align-items: center; gap: 14px;
+    padding: 13px 14px 13px 20px; border-radius: 22px;
+    background: rgba(236, 236, 236, 0.96); color: #111;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.14);
+    cursor: pointer;
+    opacity: 0; transform: translateY(8px); pointer-events: none;
+    transition: opacity .3s ease, transform .3s ease;
+  }
+  .st-tip.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .st-tip-t { display: block; font-size: 15px; font-weight: 700; line-height: 1.35; white-space: nowrap; }
+  .st-tip-s { display: flex; align-items: center; gap: 7px; margin-top: 3px; font-size: 13px; color: #6b6b6b; line-height: 1.35; white-space: nowrap; }
+  .st-tip-s::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #2fb35a; flex-shrink: 0; }
+  .st-tip-x {
+    width: 28px; height: 28px; flex-shrink: 0; padding: 0; border: none; border-radius: 50%;
+    background: rgba(0,0,0,0.08); color: #6b6b6b; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .st-tip-x:hover { background: rgba(0,0,0,0.14); color: #333; }
+  .st-tip-x svg { width: 14px; height: 14px; }
   .st-fab-badge {
     position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px;
     background: #ff453a; color: #fff; border-radius: 10px; font-size: 0.7rem; font-weight: bold;
@@ -4499,12 +4521,21 @@ a.manual-page:hover { transform: translateY(-3px); }
   @media (max-width: 480px) {
     .st-panel { right: 8px; bottom: 84px; width: calc(100vw - 16px); height: calc(100vh - 110px); }
     #stChatFab { right: 16px; bottom: 16px; }
+    .st-tip { right: 16px; bottom: 82px; gap: 10px; padding: 11px 12px 11px 16px; max-width: calc(100vw - 32px); }
+    .st-tip-t { font-size: 14px; }
+    .st-tip-s { font-size: 12px; }
   }
 </style>
 <div id="stChat">
+  <div id="stChatTip" class="st-tip" role="button" tabindex="0" aria-label="1:1 상담 열기">
+    <div>
+      <span class="st-tip-t">궁금한 건 채팅으로 문의하세요</span>
+      <span class="st-tip-s">몇 분 내 답변 받으실 수 있어요</span>
+    </div>
+    <button type="button" id="stChatTipX" class="st-tip-x" aria-label="말풍선 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
   <button id="stChatFab" aria-label="1:1 상담" title="1:1 상담">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l1.3-3.9C1.976 12.663 2.874 8.228 6.4 5.726c3.526-2.501 8.59-2.296 11.845.48 3.255 2.777 3.695 7.266 1.029 10.501C16.608 19.942 11.659 20.922 7.7 19z"/></svg>
-    1:1 상담하기
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 4C9.37 4 4 9.15 4 15.5c0 2.3.7 4.44 1.92 6.24L4.6 26.6c-.17.62.42 1.17 1.02.95l4.9-1.8A12.4 12.4 0 0 0 16 27c6.63 0 12-5.15 12-11.5S22.63 4 16 4z"/><path d="M11 15.2c1.1 2.6 3 3.9 5 3.9s3.9-1.3 5-3.9" fill="none" stroke="var(--og-brand, #AAD5DB)" stroke-width="2.6" stroke-linecap="round"/></svg>
     <span id="stChatBadge" class="st-fab-badge" style="display:none;"></span>
   </button>
   <div id="stChatPanel" class="st-panel">
@@ -4661,7 +4692,17 @@ a.manual-page:hover { transform: translateY(-3px); }
     $('stChatBody').style.display = 'flex';
   }
 
+  // 말풍선: 잠깐 뒤 부드럽게 나타나고, X를 누르거나 상담을 열면 이번 방문 동안은 다시 안 뜸
+  const TIP = 'stretto_chat_tip_closed';
+  function hideTip() { $('stChatTip').classList.remove('show'); try { sessionStorage.setItem(TIP, '1'); } catch (e) {} }
+  let tipClosed = false; try { tipClosed = sessionStorage.getItem(TIP) === '1'; } catch (e) {}
+  if (!tipClosed) setTimeout(() => { if (!open) $('stChatTip').classList.add('show'); }, 1200);
+  $('stChatTipX').addEventListener('click', (e) => { e.stopPropagation(); hideTip(); });
+  $('stChatTip').addEventListener('click', () => { if (!open) $('stChatFab').click(); });
+  $('stChatTip').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); if (!open) $('stChatFab').click(); } });
+
   $('stChatFab').addEventListener('click', () => {
+    hideTip();
     open = !open;
     $('stChatPanel').classList.toggle('open', open);
     if (open) {
