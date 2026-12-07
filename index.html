@@ -3889,17 +3889,22 @@ a.manual-page:hover { transform: translateY(-3px); }
             if (!wrap) return;
             var tabs = wrap.querySelectorAll('.faq-tab');
             var groups = wrap.querySelectorAll('.faq-group');
-            function pick(id) {
-                if (!document.getElementById(id)) return;
+            // 질문은 전부 보이게 두고, 버튼을 누르면 그 카테고리 자리로 부드럽게 내려간다 (답은 질문을 눌러야 열림)
+            groups.forEach(function (g) { g.hidden = false; });
+            function mark(id) {
                 tabs.forEach(function (b) { var on = b.dataset.faq === id; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-                groups.forEach(function (g) { g.hidden = g.id !== id; });
             }
-            tabs.forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.faq); }); });
-            // 주소에 #faq-milk 처럼 카테고리가 붙어 오면 그 카테고리를 보여 준다
-            function fromHash() { var h = location.hash.slice(1); if (h.indexOf('faq-') === 0) pick(h); }
-            window.addEventListener('popstate', fromHash);
+            function go(id, smooth) {
+                var el = document.getElementById(id);
+                if (!el) return;
+                mark(id);
+                el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+            }
+            tabs.forEach(function (b) { b.addEventListener('click', function () { go(b.dataset.faq, true); }); });
+            // 주소에 #faq-milk 처럼 카테고리가 붙어 오면 그 카테고리로 내려간다
+            function fromHash() { var h = location.hash.slice(1); if (h.indexOf('faq-') === 0 && document.getElementById(h)) go(h, false); }
             window.addEventListener('hashchange', fromHash);
-            pick('faq-wholesale');
+            mark('faq-wholesale');
             fromHash();
         })();
         </script>
