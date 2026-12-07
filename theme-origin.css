@@ -564,13 +564,15 @@ html .faq-group { margin: 0 0 72px; }
 html .faq-group .section-subtitle { display: block; }
 html .faq-group-title { font-size: 24px; margin: 0 0 18px; color: var(--og-text); }
 /* 자주 묻는 질문 카테고리 고르기 (알약 버튼, 고른 것은 브랜드 민트) */
-html .faq-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 56px; }
+html .faq-tabs { display: flex; flex-direction: column; gap: 10px; margin: 0 0 56px; }
+html .faq-tabs-row { display: flex; flex-wrap: wrap; gap: 10px; }
 html .faq-tab { appearance: none; border: 0; cursor: pointer; font: inherit; background: var(--og-chip); color: var(--og-text); border-radius: 40px; padding: 9px 18px; font-size: 14px; font-weight: 500; line-height: 1.4; transition: background .2s; }
 html .faq-tab:hover { background: #E0E0E0; }
 html .faq-tab.is-active { background: #AAD5DB; }
 html .faq-group[hidden] { display: none; }
 @media (max-width: 768px) {
-    html .faq-tabs { gap: 8px; margin-bottom: 40px; }
+    html .faq-tabs, html .faq-tabs-row { gap: 8px; }
+    html .faq-tabs { margin-bottom: 40px; }
     html .faq-tab { padding: 8px 15px; font-size: 13.5px; }
 }
 html .faq-item { border-top: 1px solid #DDDDDD; }
