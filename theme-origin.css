@@ -1331,3 +1331,10 @@ html .faq-answer .faq-table td:first-child { font-weight: 600; color: var(--og-t
     html .faq-answer .faq-table td { padding: 2px 0; border: 0; }
     html .faq-answer .faq-table td:not(:first-child)::before { content: attr(data-label); display: block; font-size: 12.5px; color: var(--og-muted); margin-top: 6px; }
 }
+/* faq 사례로 보는 질문: 에스프레소 추출 · 우유 스티밍 두 묶음, 사례 하나가 질문 하나 (12/7 아내분 요청) */
+html .faq-case-group { margin: 0 0 40px; }
+html .faq-case-group:last-child { margin-bottom: 0; }
+html .faq-case-title { font-size: 15px; font-weight: 700; color: var(--og-text); margin: 28px 0 10px; }
+html .faq-case-group:first-of-type .faq-case-title { margin-top: 6px; }
+html .faq-case-note { font-size: 15px; line-height: 1.7; color: var(--og-muted); margin: 0 0 12px; word-break: keep-all; }
+html .faq-case-group .faq-item ~ .faq-case-note { margin: 14px 0 0; }
