@@ -575,6 +575,29 @@ html .faq-group[hidden] { display: none; }
     html .faq-tabs { margin-bottom: 40px; }
     html .faq-tab { height: 35px; padding: 1px 15px 0; font-size: 13.5px; }
 }
+/* 12/7 회장님: 질문 검색창 (돋보기, 카테고리 버튼 위). 테두리 없이 연한 회색 알약 */
+html .faq-search { margin: 0 0 28px; }
+html .faq-search-box { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px; background: var(--og-chip); border-radius: 40px; cursor: text; }
+html .faq-search-icon { flex: none; color: var(--og-muted); }
+html .faq-search-input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 15px; color: var(--og-text); padding: 1px 0 0; line-height: 1; }
+html .faq-search-input::placeholder { color: var(--og-muted); }
+html .faq-search-input::-webkit-search-cancel-button { cursor: pointer; }
+html .faq-search-results { list-style: none; margin: 10px 0 0; padding: 6px 0; }
+html .faq-search-results[hidden] { display: none; }
+html .faq-search-hit { appearance: none; border: 0; background: none; cursor: pointer; font: inherit; width: 100%; text-align: left; display: flex; align-items: baseline; gap: 14px; padding: 11px 20px; border-radius: 10px; color: var(--og-text); }
+html .faq-search-hit:hover { background: #F4F4F4; }
+html .faq-search-cat { flex: none; width: 96px; font-size: 13px; color: var(--og-muted); }
+html .faq-search-q { font-size: 15px; word-break: keep-all; }
+html .faq-search-none { padding: 11px 20px; font-size: 14px; color: var(--og-muted); }
+html .faq-item { scroll-margin-top: calc(var(--og-top) + var(--og-nav) + 24px); transition: background .4s; }
+html .faq-item.is-found { background: rgba(170, 213, 219, .28); }
+@media (max-width: 768px) {
+    html .faq-search { margin-bottom: 22px; }
+    html .faq-search-box { height: 44px; padding: 0 16px; }
+    html .faq-search-hit { flex-direction: column; gap: 3px; padding: 10px 16px; }
+    html .faq-search-cat { width: auto; font-size: 12px; }
+    html .faq-search-q { font-size: 14.5px; }
+}
 html .faq-item { border-top: 1px solid #DDDDDD; }
 html .faq-group .faq-item:last-of-type { border-bottom: 1px solid #DDDDDD; }
 html .faq-item summary { list-style: none; cursor: pointer; position: relative; padding: 22px 44px 22px 0; font-size: 17px; font-weight: 400; color: var(--og-text); word-break: keep-all; }

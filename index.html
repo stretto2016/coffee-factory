@@ -2019,7 +2019,7 @@ a.manual-page:hover { transform: translateY(-3px); }
     <!-- Origin 풍 테마 (미리보기 검토 중). 아래 한 줄을 지우면 예전 모습으로, theme-lacabra.css 로 바꾸면 La Cabra 시안으로 -->
     <link rel="stylesheet" href="finder-game.css?v=17">
     <link rel="stylesheet" href="cafe-game.css?v=5">
-    <link rel="stylesheet" href="theme-origin.css?v=20261207d"><!-- 테마를 고치면 v= 뒤를 바꿔 옛 파일 캐시를 막는다 -->
+    <link rel="stylesheet" href="theme-origin.css?v=20261207e"><!-- 테마를 고치면 v= 뒤를 바꿔 옛 파일 캐시를 막는다 -->
     <!-- 미리보기 화면에 Vercel 도구(INP Issue 같은 알림 상자)가 뜨지 않게 숨김 — 실제 사이트에는 원래 없는 것 (11/21 아내분 요청) -->
     <style>vercel-live-feedback, #vercel-live-feedback, [data-vercel-toolbar], vercel-toolbar { display: none !important; }</style>
 </head>
@@ -3273,6 +3273,15 @@ a.manual-page:hover { transform: translateY(-3px); }
     <section id="faq" data-page="faq" class="page-first">
         <div class="container faq-wrap">
 
+            <!-- 12/7 회장님: 질문 검색 (돋보기). 글자를 넣으면 그 낱말이 든 질문 목록이 나오고, 누르면 그 질문으로 내려가 펼쳐진다 -->
+            <div class="faq-search" role="search">
+                <label class="faq-search-box">
+                    <svg class="faq-search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    <input type="search" class="faq-search-input" placeholder="궁금한 내용을 검색해 보세요" aria-label="질문 검색" autocomplete="off">
+                </label>
+                <ul class="faq-search-results" hidden></ul>
+            </div>
+
             <!-- 질문 카테고리 고르기: 누르면 그 카테고리 질문만 보인다 (처음엔 원두 납품) -->
             <div class="faq-tabs" role="group" aria-label="질문 카테고리">
               <div class="faq-tabs-row">
@@ -3904,6 +3913,54 @@ a.manual-page:hover { transform: translateY(-3px); }
             // 주소에 #faq-milk 처럼 카테고리가 붙어 오면 그 카테고리로 내려간다
             function fromHash() { var h = location.hash.slice(1); if (h.indexOf('faq-') === 0 && document.getElementById(h)) go(h, false); }
             window.addEventListener('hashchange', fromHash);
+            // 질문 검색: 질문 제목과 답 안의 글을 함께 찾는다 (제목에 있는 것을 먼저 보여 줌)
+            var sInput = wrap.querySelector('.faq-search-input');
+            var sList = wrap.querySelector('.faq-search-results');
+            var items = Array.prototype.slice.call(wrap.querySelectorAll('.faq-item'));
+            function norm(t) { return (t || '').replace(/\s+/g, '').toLowerCase(); }
+            var index = items.map(function (d) {
+                var sum = d.querySelector('summary');
+                var g = d.closest('.faq-group');
+                var gt = g ? g.querySelector('.faq-group-title') : null;
+                return { el: d, title: sum ? sum.textContent.trim() : '', q: norm(sum ? sum.textContent : ''), all: norm(d.textContent), cat: gt ? gt.textContent.trim() : '' };
+            });
+            var found = [];
+            function openItem(d) {
+                d.open = true;
+                d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                d.classList.remove('is-found'); void d.offsetWidth; d.classList.add('is-found');
+                setTimeout(function () { d.classList.remove('is-found'); }, 2200);
+                var g = d.closest('.faq-group'); if (g) mark(g.id);
+            }
+            function search() {
+                var k = norm(sInput.value);
+                sList.innerHTML = '';
+                if (!k) { sList.hidden = true; found = []; return; }
+                var a = [], b = [];
+                index.forEach(function (it) { if (it.q.indexOf(k) !== -1) a.push(it); else if (it.all.indexOf(k) !== -1) b.push(it); });
+                found = a.concat(b);
+                if (!found.length) {
+                    var li = document.createElement('li'); li.className = 'faq-search-none'; li.textContent = '찾는 질문이 없어요. 다른 낱말로 검색해 보세요.'; sList.appendChild(li);
+                } else {
+                    found.forEach(function (it) {
+                        var li = document.createElement('li');
+                        var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'faq-search-hit';
+                        var c = document.createElement('span'); c.className = 'faq-search-cat'; c.textContent = it.cat;
+                        var t = document.createElement('span'); t.className = 'faq-search-q'; t.textContent = it.title;
+                        btn.appendChild(c); btn.appendChild(t);
+                        btn.addEventListener('click', function () { openItem(it.el); });
+                        li.appendChild(btn); sList.appendChild(li);
+                    });
+                }
+                sList.hidden = false;
+            }
+            if (sInput) {
+                sInput.addEventListener('input', search);
+                sInput.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter') { e.preventDefault(); if (found.length) openItem(found[0].el); }
+                    if (e.key === 'Escape') { sInput.value = ''; search(); }
+                });
+            }
             mark('faq-wholesale');
             fromHash();
         })();
