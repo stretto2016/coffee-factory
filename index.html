@@ -2019,7 +2019,7 @@ a.manual-page:hover { transform: translateY(-3px); }
     <!-- Origin 풍 테마 (미리보기 검토 중). 아래 한 줄을 지우면 예전 모습으로, theme-lacabra.css 로 바꾸면 La Cabra 시안으로 -->
     <link rel="stylesheet" href="finder-game.css?v=17">
     <link rel="stylesheet" href="cafe-game.css?v=5">
-    <link rel="stylesheet" href="theme-origin.css?v=20261201d"><!-- 테마를 고치면 v= 뒤를 바꿔 옛 파일 캐시를 막는다 -->
+    <link rel="stylesheet" href="theme-origin.css?v=20261207a"><!-- 테마를 고치면 v= 뒤를 바꿔 옛 파일 캐시를 막는다 -->
     <!-- 미리보기 화면에 Vercel 도구(INP Issue 같은 알림 상자)가 뜨지 않게 숨김 — 실제 사이트에는 원래 없는 것 (11/21 아내분 요청) -->
     <style>vercel-live-feedback, #vercel-live-feedback, [data-vercel-toolbar], vercel-toolbar { display: none !important; }</style>
 </head>
@@ -3534,6 +3534,18 @@ a.manual-page:hover { transform: translateY(-3px); }
                     <summary>로스팅일로부터 기간에 따라 원두에 어떤 변화가 있나요?</summary>
                     <div class="faq-answer">
                         <ul class="faq-list faq-signs">
+                            <li><strong>로스팅 후 경과일에 따른 변화</strong></li>
+                        </ul>
+                        <table class="faq-table">
+                            <thead><tr><th>경과일</th><th>원두 상태</th><th>추출에서 보이는 모습</th><th>대응</th></tr></thead>
+                            <tbody>
+                                <tr><td data-label="경과일">~ 4일</td><td data-label="원두 상태">가스가 가장 많다</td><td data-label="추출에서 보이는 모습">크레마가 과하게 부풀고 거품이 크다. 흐름과 맛이 불안정하다</td><td data-label="대응">에스프레소 사용 보류</td></tr>
+                                <tr><td data-label="경과일">5 ~ 7일</td><td data-label="원두 상태">가스가 빠지며 안정되는 중</td><td data-label="추출에서 보이는 모습">날마다 추출 시간이 눈에 띄게 변한다</td><td data-label="대응">오픈과 14:00 체크 샷으로 시간 확인, ±3초 이상이면 분쇄도 한 칸 조정.<br>변화 폭을 기록해 발주 시점에 반영</td></tr>
+                                <tr><td data-label="경과일">8 ~ 21일</td><td data-label="원두 상태">가장 안정된 구간</td><td data-label="추출에서 보이는 모습">크레마와 맛이 일정하다</td><td data-label="대응">주력 사용 구간</td></tr>
+                                <tr><td data-label="경과일">22일 ~</td><td data-label="원두 상태">향이 빠지기 시작</td><td data-label="추출에서 보이는 모습">크레마가 얇고 흐름이 빨라진다</td><td data-label="대응">분쇄도를 가늘게. 22일이 지나면 에스프레소에서 제외하고 배치브루 · 콜드브루용으로 전환</td></tr>
+                            </tbody>
+                        </table>
+                        <ul class="faq-list faq-signs">
                             <li><strong>가스가 너무 많을 때 (로스팅 직후 원두)</strong></li>
                         </ul>
                         <p class="faq-sub">이런 현상이 나타납니다</p>
@@ -3565,6 +3577,15 @@ a.manual-page:hover { transform: translateY(-3px); }
                             <li>바디가 부족하면 도징량을 0.5g 늘려 본다 (매니저 확인)</li>
                             <li>해당 원두는 우선 소진하고, 다음 발주량을 줄여 재고 회전을 빠르게 한다</li>
                             <li>보관 상태(밀봉 · 호퍼 방치)를 점검한다</li>
+                        </ul>
+                        <ul class="faq-list faq-signs">
+                            <li><strong>호퍼 관리</strong></li>
+                        </ul>
+                        <ul class="faq-list">
+                            <li>호퍼는 밀폐 용기가 아니므로 당일 판매량을 기준으로 채우고, 마감에는 남은 원두를 빼내 공기를 제거한 뒤 밀폐 보관합니다</li>
+                            <li>호퍼가 ⅓ 아래로 내려가기 전에 보충합니다. 너무 적으면 원두가 날 위에서 튀어 분쇄가 고르지 않고 흐름이 빨라집니다</li>
+                            <li>로스팅 날짜가 다른 봉투를 섞어 붓지 않습니다. 한 봉투를 다 쓰고 다음 봉투를 엽니다</li>
+                            <li>마감 때 호퍼의 원두를 꺼내 밀폐하고, 다음 날 가장 먼저 씁니다</li>
                         </ul>
                     </div>
                 </details>

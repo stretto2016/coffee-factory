@@ -1284,3 +1284,15 @@ html #cs-services .svc-check li::before { margin-top: calc((1lh - 4px) / 2 - 2.7
     /* '컨설팅 내용' 점도 휴대폰에서는 글자 정가운데보다 살짝 높아 보여서 조금 내림 (PC는 그대로) */
     html #cs-services .svc-check li::before { margin-top: calc((1.6em - 4px) / 2 - 2.25px); }
 }
+/* faq 원두 변화: 로스팅 후 경과일 표 (12/7 아내분 요청) — 세로 칸선 없이 가로 선만 */
+html .faq-answer .faq-table { width: 100%; border-collapse: collapse; margin: 4px 0 18px; font-size: 14.5px; line-height: 1.65; color: #3a3a3a; word-break: keep-all; }
+html .faq-answer .faq-table th { text-align: left; font-weight: 600; font-size: 14px; color: var(--og-text); padding: 10px 14px 10px 0; border-bottom: 1px solid #d9d9d9; }
+html .faq-answer .faq-table td { text-align: left; vertical-align: top; padding: 14px 14px 14px 0; border-bottom: 1px solid #ececec; }
+html .faq-answer .faq-table td:first-child { font-weight: 600; color: var(--og-text); white-space: nowrap; }
+@media (max-width: 768px) {
+    html .faq-answer .faq-table thead { display: none; }
+    html .faq-answer .faq-table, html .faq-answer .faq-table tbody, html .faq-answer .faq-table tr, html .faq-answer .faq-table td { display: block; width: 100%; }
+    html .faq-answer .faq-table tr { padding: 12px 0; border-bottom: 1px solid #ececec; }
+    html .faq-answer .faq-table td { padding: 2px 0; border: 0; }
+    html .faq-answer .faq-table td:not(:first-child)::before { content: attr(data-label); display: block; font-size: 12.5px; color: var(--og-muted); margin-top: 6px; }
+}
