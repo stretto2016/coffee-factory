@@ -579,6 +579,9 @@ html .faq-group[hidden] { display: none; }
 @media (max-width: 768px) {
     html .faq-tabs { grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 16px; }
     html .faq-tab { height: 50px; padding: 1px 4px 0; font-size: 13px; }
+    /* 12/8 회장님: 휴대폰은 아이콘을 칸 위쪽 같은 자리에 모으고, 이름은 아이콘 아래 남은 자리의 정가운데 (한 줄·두 줄 모두) */
+    html .faq-tabs .faq-tab { justify-content: flex-start; gap: 0; padding: 10px 4px 2px; }
+    html .faq-tabs .faq-tab-txt { flex: 1; display: flex; align-items: center; justify-content: center; width: 100%; }
 }
 /* 12/7 회장님: 질문 검색창 (돋보기, 카테고리 버튼 위). 테두리 없이 연한 회색 알약 */
 html .faq-search { margin: 0 0 56px; } /* 12/8: 카테고리 칸이 위로 가서 검색창 아래가 질문 시작 */
