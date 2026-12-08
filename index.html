@@ -4120,7 +4120,25 @@ a.manual-page:hover { transform: translateY(-3px); }
                 if (!txt) return;
                 var q = document.createElement('span'); q.className = 'faq-q';
                 while (sum.firstChild) q.appendChild(sum.firstChild);
-                var pv = document.createElement('span'); pv.className = 'faq-preview'; pv.textContent = txt;
+                var pv = document.createElement('span'); pv.className = 'faq-preview';
+                // 12/8 회장님: 접혀 있을 때도 답의 빨간 글씨는 미리보기 줄에서 빨간색으로 보이게
+                var segs = [];
+                (function walk(n, red) {
+                    n.childNodes.forEach(function (ch) {
+                        if (ch.nodeType === 3) segs.push({ t: ch.nodeValue, r: red });
+                        else if (ch.nodeType === 1) walk(ch, red || /e03c31/i.test(ch.getAttribute('style') || ''));
+                    });
+                })(c, false);
+                var acc = '';
+                segs.forEach(function (sg) {
+                    var t = sg.t.replace(/\s+/g, ' ');
+                    if (!acc || / $/.test(acc)) t = t.replace(/^ /, '');
+                    if (!t) return;
+                    acc += t;
+                    if (sg.r) { var rs = document.createElement('span'); rs.style.color = '#E03C31'; rs.textContent = t; pv.appendChild(rs); }
+                    else pv.appendChild(document.createTextNode(t));
+                });
+                if (pv.lastChild && pv.lastChild.nodeType === 3) pv.lastChild.nodeValue = pv.lastChild.nodeValue.replace(/ +$/, '');
                 sum.appendChild(q); sum.appendChild(pv);
             });
             // 12/8 회장님: 리뷰 화면(미리보기 ?review)에서는 글을 읽으며 고치시도록 모든 답을 펼쳐 둔다. 손님 화면(실제 사이트)은 접힌 그대로
