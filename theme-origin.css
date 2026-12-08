@@ -1405,7 +1405,7 @@ html #faq .faq-answer { padding: 0 52px 26px 26px; }
 @media (max-width: 760px) {
     html #faq .faq-group, html #faq .faq-case-group { grid-template-columns: 1fr; gap: 12px; }
     html #faq .faq-item summary, html #faq .faq-item summary:has(.faq-preview) { padding: 20px 44px 20px 20px; }
-    html #faq .faq-item summary::after { top: 27px; right: 20px; }
+    html #faq .faq-item summary::after { top: 23px; right: 20px; } /* 12/8 회장님: 접힌 화살표를 질문 첫 줄 높이 가운데에 */
     html #faq .faq-item[open] summary::after { top: 31px; }
     html #faq .faq-answer { padding: 0 20px 22px 20px; }
 }
