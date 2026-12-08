@@ -822,7 +822,18 @@ html #cs-services .svc-check li::before {
 
 /* 푸터 신청서 링크: 오른쪽 위 화살표(↗)를 브랜드 블루로 */
 html .sf-arrow { color: var(--accent-blue); }
-/* 자주 묻는 질문: 12/8 회장님 요청으로 위 배너 사진이 생겨, '메뉴 아래로 띄우기'는 배너가 맡는다 (섹션 위 여백은 뺌) */
+/* 자주 묻는 질문: 12/8 회장님 — 사진 배너 대신 맨 위 회색 칸 (FAQ 글자 · 카테고리 · 검색창). 회색은 화면 가로 끝까지, 내용은 질문 폭 그대로 */
+html body[data-route="faq"] #faq { margin-top: calc(var(--og-top) + var(--og-nav)); padding-top: 0 !important; }
+html .faq-hero { position: relative; background: #F4F4F4; box-shadow: 0 0 0 100vmax #F4F4F4; clip-path: inset(0 -100vmax); padding: 64px 0 56px; margin: 0 0 64px; }
+html .faq-hero-title { text-align: center; font-size: 40px; font-weight: 700; line-height: 1.2; letter-spacing: 0.02em; text-transform: none !important; color: var(--og-text); margin: 0 0 32px; }
+html .faq-hero .faq-tab { background: #ffffff; }
+html .faq-hero .faq-tab:hover { background: #E8E8E8; }
+html .faq-hero .faq-tab.is-active { background: #AAD5DB; }
+html .faq-hero .faq-search { margin: 0; }
+@media (max-width: 768px) {
+    html .faq-hero { padding: 44px 0 36px; margin-bottom: 44px; }
+    html .faq-hero-title { font-size: 30px; margin-bottom: 24px; }
+}
 
 /* 브랜드: 대표 인사말 · our vision 두 칸 모두 3등분 (사진 | 제목·글 | 자격·설명) — 두 상자의 세로 열이 같은 자리에 오게 (11/21 아내분 요청) */
 @media (min-width: 901px) {
