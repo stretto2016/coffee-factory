@@ -603,7 +603,8 @@ html .faq-item.is-found { background: rgba(170, 213, 219, .28); }
     html .faq-search { margin-bottom: 40px; }
     html .faq-search-box { height: 44px; padding: 0 16px; }
     html .faq-search-input { text-align: center; padding-right: 28px; } /* 12/8 회장님: 휴대폰 검색 안내 문구 정가운데 (오른쪽 28 = 돋보기 18 + 간격 10, 칸 정가운데 맞춤) */
-    html .faq-search-input { -webkit-appearance: none; appearance: none; align-self: stretch; height: 100%; padding-top: 0; padding-bottom: 0; line-height: normal; border-radius: 0; } /* 12/8 회장님: 휴대폰에서 안내 문구가 위로 쏠림 → 입력칸을 흰 칸 높이 가득 채우고 줄간격을 글꼴 기본으로 (아이폰 기본 검색칸 모양도 끔), 글자가 흰 칸 위아래 정가운데 */
+    html .faq-search-input { -webkit-appearance: none; appearance: none; align-self: stretch; height: 100%; padding-top: 0; padding-bottom: 0; line-height: normal; border-radius: 0; }
+    html .faq-search-input { font-family: 'Noto Sans KR', -apple-system, "Apple SD Gothic Neo", sans-serif; } /* 12/8 회장님: 그래도 위로 쏠림 → 원인은 영문 글꼴(Ciutadella)의 위쪽이 넓은 줄 높이. 한글 글꼴(원래 보이던 글자와 같음)로 줄 높이를 잡아 위아래 정가운데 */ /* 12/8 회장님: 휴대폰에서 안내 문구가 위로 쏠림 → 입력칸을 흰 칸 높이 가득 채우고 줄간격을 글꼴 기본으로 (아이폰 기본 검색칸 모양도 끔), 글자가 흰 칸 위아래 정가운데 */
     html .faq-search-hit { flex-direction: column; gap: 3px; padding: 10px 16px; }
     html .faq-search-cat { width: auto; font-size: 12px; }
     html .faq-search-q { font-size: 14.5px; }
@@ -1398,7 +1399,7 @@ html #faq .faq-item summary, html #faq .faq-item summary:has(.faq-preview) { dis
 html #faq .faq-item summary::after { top: 32px; right: 24px; transform: rotate(45deg); }
 html #faq .faq-item[open] summary::after { top: 36px; transform: rotate(-135deg); }
 html #faq .faq-item summary .faq-q { display: block; }
-html #faq .faq-item summary .faq-preview { margin-top: 10px; white-space: pre-line; /* 12/8 회장님: 접혀 있어도 줄바꿈·문단 유지 */ display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; line-height: 1.65; }
+html #faq .faq-item summary .faq-preview { margin-top: 10px; white-space: pre-line; /* 12/8 회장님: 접혀 있어도 줄바꿈·문단 유지 */ display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; /* 12/8 회장님: 모든 답 미리보기는 두 줄까지 */ overflow: hidden; line-height: 1.65; }
 html #faq .faq-item[open] summary .faq-preview { display: none; }
 html #faq .faq-answer { padding: 0 52px 26px 26px; }
 @media (max-width: 760px) {
