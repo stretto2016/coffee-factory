@@ -573,7 +573,8 @@ html .faq-tab.is-active { background: #AAD5DB; }
 /* 12/8 회장님: 카테고리 칸마다 그림 글자 하나 (위 그림, 아래 이름) */
 html .faq-tabs .faq-tab { flex-direction: column; gap: 4px; height: 76px; }
 html .faq-tab-ico { font-size: 22px; line-height: 1; }
-@media (max-width: 768px) { html .faq-tabs .faq-tab { height: 68px; gap: 3px; } html .faq-tab-ico { font-size: 19px; } }
+html .faq-tab-ico svg { display: block; width: 22px; height: 22px; fill: none; stroke: #000; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 768px) { html .faq-tabs .faq-tab { height: 68px; gap: 3px; } html .faq-tab-ico { font-size: 19px; } html .faq-tab-ico svg { width: 20px; height: 20px; } }
 html .faq-group[hidden] { display: none; }
 @media (max-width: 768px) {
     html .faq-tabs { grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 16px; }
