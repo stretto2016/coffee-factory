@@ -1409,5 +1409,5 @@ html #faq .faq-answer { padding: 0 52px 26px 26px; }
     html #faq .faq-answer { padding: 0 20px 22px 20px; }
 }
 
-/* 12/8 회장님: 답 아래 "~보기 ↗" 링크는 답 글씨와 같은 13 크기, 답과 한 줄 더 띄움 — 컴퓨터·휴대폰 공통 */
-html #faq .faq-answer .faq-more { display: inline-block; font-size: 13px; line-height: 1.8; margin-top: 23px; }
+/* 12/8 회장님: 답 아래 "~보기 ↗" 링크는 12 크기, 답과 두 줄(답 글씨 기준) 띄움 — 컴퓨터·휴대폰 공통 */
+html #faq .faq-answer .faq-more { display: inline-block; font-size: 12px; line-height: 1.8; margin-top: 47px; }
