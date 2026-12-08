@@ -822,8 +822,7 @@ html #cs-services .svc-check li::before {
 
 /* 푸터 신청서 링크: 오른쪽 위 화살표(↗)를 브랜드 블루로 */
 html .sf-arrow { color: var(--accent-blue); }
-/* 자주 묻는 질문: 위 배너 사진 없이 바로 질문 (배너가 하던 '메뉴 아래로 띄우기'를 섹션이 대신) */
-html body[data-route="faq"] #faq { margin-top: calc(var(--og-top) + var(--og-nav)); }
+/* 자주 묻는 질문: 12/8 회장님 요청으로 위 배너 사진이 생겨, '메뉴 아래로 띄우기'는 배너가 맡는다 (섹션 위 여백은 뺌) */
 
 /* 브랜드: 대표 인사말 · our vision 두 칸 모두 3등분 (사진 | 제목·글 | 자격·설명) — 두 상자의 세로 열이 같은 자리에 오게 (11/21 아내분 요청) */
 @media (min-width: 901px) {
