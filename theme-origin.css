@@ -616,6 +616,13 @@ html .faq-item .faq-q { display: block; }
 html .faq-item .faq-preview { display: block; margin-top: 7px; font-size: 13px; font-weight: 400; line-height: 1.5; color: var(--og-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 html .faq-item[open] .faq-preview { display: none; }
 @media (max-width: 760px) { html .faq-item .faq-preview { font-size: 13px; margin-top: 5px; } /* 12/8 회장님: 미리보기 줄도 답 글씨와 같은 13 */ }
+/* 12/8 회장님: 컴퓨터에서는 질문 왼쪽 · 미리보기 줄 오른쪽 (미리보기 시작 줄을 모두 같은 자리에 맞춤) */
+@media (min-width: 761px) {
+    html .faq-item summary:has(.faq-preview) { display: flex; align-items: baseline; gap: 32px; }
+    html .faq-item summary .faq-q { flex: 0 0 46%; min-width: 0; }
+    html .faq-item summary .faq-preview { flex: 1 1 auto; min-width: 0; margin-top: 0; }
+    html .faq-item[open] summary .faq-q { flex: 1 1 auto; }
+}
 html .faq-more { font-size: 14px; color: var(--og-text); text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 760px) { html .faq-item summary { font-size: 15.5px; padding: 18px 36px 18px 0; } html .faq-group { margin-bottom: 52px; } }
 /* 원두 납품 · 품질 네 칸: 두 줄 묶음 전체를 화면 가운데로 (칸 안 글은 왼쪽 정렬 그대로) */
