@@ -654,6 +654,8 @@ function attachPicker() {
     if (editing) {
       e.preventDefault();
       e.stopPropagation();
+      // 자주 묻는 질문처럼 접고 펴는 줄(summary) 안을 고칠 때, 키보드가 만든 가짜 누름은 저장으로 치지 않는다
+      if (e.detail === 0 && e.target.contains && e.target.contains(editing.el)) return;
       if (!editing.el.contains(e.target)) finishEdit(true);
       return;
     }
@@ -684,6 +686,13 @@ function attachPicker() {
 
   document.addEventListener('keydown', (e) => {
     if (editing) {
+      // 접고 펴는 줄(summary) 안에서는 스페이스바·Enter가 '누름'으로 바뀌어 글자가 안 써지므로 직접 넣어 준다
+      const inSummary = editing.el.closest && editing.el.closest('summary');
+      if (inSummary && !e.isComposing && e.keyCode !== 229 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        if (e.key === ' ') { e.preventDefault(); document.execCommand('insertText', false, ' '); return; }
+        if (e.key === 'Enter') { e.preventDefault(); document.execCommand('insertText', false, '
+'); return; }
+      }
       if (e.key === 'Escape') { e.preventDefault(); finishEdit(false); }
       else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); finishEdit(true); }
     } else if (e.key === 'Escape') {
