@@ -2034,7 +2034,7 @@ a.manual-page:hover { transform: translateY(-3px); }
     <!-- Origin 풍 테마 (미리보기 검토 중). 아래 한 줄을 지우면 예전 모습으로, theme-lacabra.css 로 바꾸면 La Cabra 시안으로 -->
     <link rel="stylesheet" href="finder-game.css?v=17">
     <link rel="stylesheet" href="cafe-game.css?v=5">
-    <link rel="stylesheet" href="theme-origin.css?v=20261208u"><!-- 테마를 고치면 v= 뒤를 바꿔 옛 파일 캐시를 막는다 -->
+    <link rel="stylesheet" href="theme-origin.css?v=20261208v"><!-- 테마를 고치면 v= 뒤를 바꿔 옛 파일 캐시를 막는다 -->
     <!-- 미리보기 화면에 Vercel 도구(INP Issue 같은 알림 상자)가 뜨지 않게 숨김 — 실제 사이트에는 원래 없는 것 (11/21 아내분 요청) -->
     <style>vercel-live-feedback, #vercel-live-feedback, [data-vercel-toolbar], vercel-toolbar { display: none !important; }</style>
 </head>
@@ -4149,16 +4149,12 @@ a.manual-page:hover { transform: translateY(-3px); }
                 pv._w = w;
                 pv.textContent = '';
                 pv._orig.forEach(function (n) { pv.appendChild(n.cloneNode(true)); });
-                // 12/8 회장님: 파란 화살표는 미리보기 둘째 줄 끝에 오른쪽(>)을 보게 둔다
-                function goArrow() { var g = document.createElement('span'); g.className = 'faq-go'; g.setAttribute('aria-hidden', 'true'); return g; }
-                var tail = goArrow();
-                pv.appendChild(tail);
+                // 12/8 회장님: 화살표는 글 끝이 아니라 카드 오른쪽 아래에 원래 파란 아래 화살표로 둔다
                 if (pv.scrollHeight <= pv.clientHeight + 1) return;
-                pv.removeChild(tail);
                 var tns = [], tw = document.createTreeWalker(pv, NodeFilter.SHOW_TEXT), tn;
                 while ((tn = tw.nextNode())) tns.push({ n: tn, t: tn.nodeValue });
                 var total = tns.reduce(function (s, x) { return s + x.t.length; }, 0);
-                var dots = document.createElement('span'); dots.className = 'faq-dots'; dots.textContent = ' ···'; dots.appendChild(goArrow());
+                var dots = document.createElement('span'); dots.className = 'faq-dots'; dots.textContent = ' ···';
                 function keep(k) {
                     var left = k;
                     tns.forEach(function (x) { var take = Math.max(0, Math.min(x.t.length, left)); x.n.nodeValue = x.t.slice(0, take); left -= take; });
