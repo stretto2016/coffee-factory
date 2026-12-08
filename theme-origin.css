@@ -600,6 +600,7 @@ html .faq-item.is-found { background: rgba(170, 213, 219, .28); }
     html .faq-search { margin-bottom: 40px; }
     html .faq-search-box { height: 44px; padding: 0 16px; }
     html .faq-search-input { text-align: center; padding-right: 28px; } /* 12/8 회장님: 휴대폰 검색 안내 문구 정가운데 (오른쪽 28 = 돋보기 18 + 간격 10, 칸 정가운데 맞춤) */
+    html .faq-search-input { -webkit-appearance: none; appearance: none; align-self: stretch; height: 100%; padding-top: 0; padding-bottom: 0; line-height: normal; border-radius: 0; } /* 12/8 회장님: 휴대폰에서 안내 문구가 위로 쏠림 → 입력칸을 흰 칸 높이 가득 채우고 줄간격을 글꼴 기본으로 (아이폰 기본 검색칸 모양도 끔), 글자가 흰 칸 위아래 정가운데 */
     html .faq-search-hit { flex-direction: column; gap: 3px; padding: 10px 16px; }
     html .faq-search-cat { width: auto; font-size: 12px; }
     html .faq-search-q { font-size: 14.5px; }
