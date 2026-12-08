@@ -3350,7 +3350,7 @@ a.manual-page:hover { transform: translateY(-3px); }
                 <span class="section-subtitle">Barista Training</span>
                 <h2 class="faq-group-title">바리스타 교육</h2>
                 <details class="faq-item">
-                    <summary>바리스타 교육은 어떻게 진행되나요?</summary>
+                    <summary>바리스타 교육은 어디에서 어떻게 진행되나요?</summary>
                     <div class="faq-answer">
                         <p>매장에 직접 방문하여, 매장에서 사용하는 머신과 원두로 맞춤형 교육을 진행합니다.</p>
                         <a href="/education" data-route="education" class="faq-more">바리스타 교육 보기 ↗</a>
@@ -4148,10 +4148,7 @@ a.manual-page:hover { transform: translateY(-3px); }
                 while (pv.lastChild) { var lc = pv.lastChild, lt = lc.textContent.replace(/\s+$/, ''); if (lt) { lc.textContent = lt; break; } pv.removeChild(lc); }
                 sum.appendChild(q); sum.appendChild(pv);
             });
-            // 12/8 회장님: 리뷰 화면(미리보기 ?review)에서는 글을 읽으며 고치시도록 모든 답을 펼쳐 둔다. 손님 화면(실제 사이트)은 접힌 그대로
-            if (/(^|[?&])review(=|&|$)/.test(location.search) && !/(^|\.)stretto\.co\.kr$/i.test(location.hostname)) {
-                items.forEach(function (d) { d.open = true; });
-            }
+            // 12/8 회장님: 리뷰 화면도 손님 화면처럼 모든 답을 접어 둔다(펼쳐 두기는 "접어봐" 요청으로 그만둠)
             var found = [];
             function openItem(d) {
                 d.open = true;
