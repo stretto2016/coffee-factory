@@ -497,7 +497,8 @@ async function watchDeploy(shortSha, ref) {
    4) C:\stretto-agent\live-history.md 에 기록 (클실장이 사장님과 대화 시작할 때 확인) */
 const LIVE_HISTORY = path.join(HOME, "live-history.md");
 const LIVE_CHECK = path.join(__dirname, "live-check.mjs");
-const LOCKED_PATHS = /^(api\/|functions\/|vercel\.json$|\.vercelignore$|firebase\.json$|\.firebaserc$|firestore\.rules$|storage\.rules$|package(-lock)?\.json$)/;
+// 도우미 자체 파일(review-agent.js 등)은 사장님 PC 에서만 돌고 실제 사이트 기능이 아니라서 막지 않는다 (클실장이 고쳐도 회장님 반영이 멈추지 않게)
+const LOCKED_PATHS = /^(api\/|functions\/(?!(review-agent\.js|agent-guard\.js|live-check\.mjs)$)|vercel\.json$|\.vercelignore$|firebase\.json$|\.firebaserc$|firestore\.rules$|storage\.rules$|package(-lock)?\.json$)/;
 const sleep = (t) => new Promise((r) => setTimeout(r, t));
 function kstStamp() {
   const d = new Date(Date.now() + 9 * 3600 * 1000), p = (n) => String(n).padStart(2, "0");
@@ -598,6 +599,48 @@ async function goLive(askedText) {
   }
 }
 
+/* ---------- 코드 문법 점검 ----------
+   바뀐 .js 파일(functions/ 제외)과 .html 안의 스크립트를 node 로 문법만 검사한다. 실행하지 않는다.
+   돌려주는 값: ["파일: 오류"] — 비어 있으면 통과 */
+function syntaxError(src, isModule) {
+  try {
+    execFileSync(process.execPath, [`--input-type=${isModule ? "module" : "commonjs"}`, "--check"], { input: src, stdio: ["pipe", "ignore", "pipe"], windowsHide: true });
+    return null;
+  } catch (e) {
+    const lines = String(e.stderr || e.message).split("\n").map((l) => l.trim()).filter(Boolean);
+    return (lines.find((l) => /Error/.test(l)) || lines[0] || "문법 오류") + (lines[0] && /:\d+$/.test(lines[0]) ? ` (${lines[0].replace(/^.*?:(\d+)$/, "$1번째 줄")})` : "");
+  }
+}
+function brokenCode() {
+  const bad = [];
+  const files = git("status", "--porcelain").split("\n").filter(Boolean)
+    .map((l) => l.slice(3).replace(/^"|"$/g, "").split(" -> ").pop())
+    .filter((f) => !/^(functions|node_modules|\.review-inbox)\//.test(f) && /\.(m?js|html)$/i.test(f));
+  for (const f of files) {
+    const fp = path.join(WORK, f);
+    if (!fs.existsSync(fp)) continue;
+    const src = fs.readFileSync(fp, "utf8");
+    if (/\.html$/i.test(f)) {
+      const re = /<script(\s[^>]*)?>([\s\S]*?)<\/script>/gi;
+      let m, k = 0;
+      while ((m = re.exec(src))) {
+        const attrs = m[1] || "";
+        k++;
+        if (/\ssrc\s*=/i.test(attrs) || !m[2].trim()) continue;
+        const type = (attrs.match(/type\s*=\s*["']?([^"'\s>]+)/i) || [])[1] || "";
+        if (type && !/^(module|text\/javascript|application\/javascript)$/i.test(type)) continue;   // ld+json 등
+        const err = syntaxError(m[2], /module/i.test(type));
+        if (err) bad.push(`${f} ${k}번째 스크립트: ${err}`);
+      }
+    } else {
+      const looksModule = /^\s*(import\s|export\s)/m.test(src);
+      const err = syntaxError(src, looksModule) && syntaxError(src, !looksModule);
+      if (err) bad.push(`${f}: ${syntaxError(src, looksModule)}`);
+    }
+  }
+  return bad;
+}
+
 /* ---------- 한 번 처리 ---------- */
 async function run() {
   if (running) { rerun = true; return; }
@@ -643,7 +686,23 @@ async function run() {
       // 요청마다 새 대화로 시작한다. 하루치를 한 대화로 이으면 수십만 토큰으로 커져
       // 매 단계 전부 다시 읽느라 토큰을 많이 쓰고, 길어진 앞부분이 요약되며 세부 지시를 잊는다.
       // 기억은 결정 사항 노트 + 최근 대화 40개로 이어 준다.
-      const res = FAKE ? fakeClaude() : await runClaude(prompt, null);
+      let res = FAKE ? fakeClaude() : await runClaude(prompt, null);
+      // 올리기 전 코드 점검: 문법이 깨진 js·페이지 안 스크립트가 올라가면 화면(로팀장 창 포함)이 통째로 사라진다
+      // (2026-12-08 review.js 에 줄바꿈이 잘못 들어가 로팀장 창이 사라졌던 일)
+      let broken = FAKE ? [] : brokenCode();
+      if (broken.length && res.sessionId) {
+        log("코드 문법 오류 — 다시 고치게 함:", broken.join(" | "));
+        progress("고친 곳을 한 번 더 점검하는 중이에요");
+        res = await runClaude(`도우미 점검 결과, 방금 고친 파일에 문법 오류가 있어 이대로 올리면 화면이 깨집니다. 아래 오류만 바로잡아 주세요. 그리고 회장님께 보낼 답장을 처음부터 다시 써 주세요(앞에 쓴 답장 내용 그대로 + [전달]/[결정]/[실제반영] 줄도 필요하면 다시).\n${broken.join("\n")}`, res.sessionId);
+        broken = brokenCode();
+      }
+      let codeBlocked = false;
+      if (broken.length) {
+        log("코드 문법 오류로 이번 반영 취소:", broken.join(" | "));
+        git("reset", "--hard"); git("clean", "-fd");
+        codeBlocked = true;
+        res = { text: `회장님, 고치는 중에 홈페이지 코드에 문제가 생겨서 이번 요청은 반영하지 않았어요. 홈페이지는 고치기 전 그대로예요.\n\n곤돌보스님과 클실장에게 전달해 둘게요.\n[전달] 클실장: 리뷰 도우미가 고친 코드에 문법 오류가 남아 반영을 취소함 — ${broken.join(" / ").slice(0, 300)}` };
+      }
       fs.rmSync(dir, { recursive: true, force: true });
 
       progress("미리보기에 올리는 중이에요");
@@ -665,7 +724,7 @@ async function run() {
       if (handoff.length) { extra.handoff = handoff; await saveHandoff(handoff, pc.map((c) => c.text || "").join(" / ")); }
       await reply(shown || "반영했어요.", extra);
       log(sha ? `반영 완료 ${sha}` : "바뀐 파일 없음 (질문 또는 답변만)");
-      if (golive && golive.go && !TEST) await goLive(pc.map((c) => c.text || "").join(" / "));
+      if (golive && golive.go && !TEST && !codeBlocked) await goLive(pc.map((c) => c.text || "").join(" / "));
       else if (golive && !golive.go) { log("실제 반영 보류:", golive.why); recordLive(`보류 — ${golive.why}`); }
       // 파일이 바뀌었으면 바로 고침 요청은 반영 완료, 안 바뀌었으면 되물은 상태로 둔다
       finalCmt = sha ? "done" : "asked";

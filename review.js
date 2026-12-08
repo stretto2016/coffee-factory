@@ -690,8 +690,7 @@ function attachPicker() {
       const inSummary = editing.el.closest && editing.el.closest('summary');
       if (inSummary && !e.isComposing && e.keyCode !== 229 && !e.ctrlKey && !e.metaKey && !e.altKey) {
         if (e.key === ' ') { e.preventDefault(); document.execCommand('insertText', false, ' '); return; }
-        if (e.key === 'Enter') { e.preventDefault(); document.execCommand('insertText', false, '
-'); return; }
+        if (e.key === 'Enter') { e.preventDefault(); document.execCommand('insertText', false, '\n'); return; }
       }
       if (e.key === 'Escape') { e.preventDefault(); finishEdit(false); }
       else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); finishEdit(true); }
