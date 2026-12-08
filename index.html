@@ -1971,6 +1971,12 @@ a.manual-page:hover { transform: translateY(-3px); }
     .nav-social a { width: 26px; height: 26px; border-radius: 6px; }
     .hamburger { order: 2; }
 }
+/* 상담 칸: 아이콘 4개를 카카오톡 상담 위에, 오른쪽 끝 맞춤 (12/8 회장님) */
+.sf-contact { display: flex; flex-direction: column; align-items: flex-end; gap: 16px; }
+.sf-social { display: flex; align-items: center; gap: 10px; }
+.sf-social a { display: flex; width: 30px; height: 30px; border-radius: 7px; transition: transform .15s ease, opacity .15s ease; }
+.sf-social svg { width: 100%; height: 100%; }
+.sf-social a:hover { opacity: 0.85; transform: translateY(-2px); }
 .sf-pitch { justify-self: start; }
 .sf-pitch p { margin: 0 0 2px; font-size: 15px; color: #000; }
 .sf-pitch h2 { margin: 0; font-size: 26px; font-weight: 400; letter-spacing: -0.02em; color: #000; }
@@ -2010,6 +2016,8 @@ a.manual-page:hover { transform: translateY(-3px); }
     .sf-forms a { white-space: normal; line-height: 1.45; }
     .sf-forms .sf-l2 { display: block; }
     .sf-cta { width: 100%; box-sizing: border-box; justify-content: space-between; gap: 12px; padding-left: 20px; font-size: 14px; }
+    .sf-contact { align-items: flex-start; align-self: stretch; gap: 14px; }
+    .sf-social a { width: 26px; height: 26px; border-radius: 6px; }
     .sf-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 10px; }
     .sf-illust { padding-top: 32px; }
     .sf-bottom { flex-direction: column; align-items: flex-start; }
@@ -2019,7 +2027,7 @@ a.manual-page:hover { transform: translateY(-3px); }
     <!-- Origin 풍 테마 (미리보기 검토 중). 아래 한 줄을 지우면 예전 모습으로, theme-lacabra.css 로 바꾸면 La Cabra 시안으로 -->
     <link rel="stylesheet" href="finder-game.css?v=17">
     <link rel="stylesheet" href="cafe-game.css?v=5">
-    <link rel="stylesheet" href="theme-origin.css?v=20261207e"><!-- 테마를 고치면 v= 뒤를 바꿔 옛 파일 캐시를 막는다 -->
+    <link rel="stylesheet" href="theme-origin.css?v=20261208a"><!-- 테마를 고치면 v= 뒤를 바꿔 옛 파일 캐시를 막는다 -->
     <!-- 미리보기 화면에 Vercel 도구(INP Issue 같은 알림 상자)가 뜨지 않게 숨김 — 실제 사이트에는 원래 없는 것 (11/21 아내분 요청) -->
     <style>vercel-live-feedback, #vercel-live-feedback, [data-vercel-toolbar], vercel-toolbar { display: none !important; }</style>
 </head>
@@ -2104,13 +2112,6 @@ a.manual-page:hover { transform: translateY(-3px); }
             <!-- 파트너십 주문 버튼: 잠시 숨김 (나중에 다시 넣기)
             <a href="partner.html" target="_blank" style="color: var(--accent-blue); font-weight: bold;" onclick="toggleMenu()">파트너십 주문</a>
             -->
-        </div>
-        <!-- 오른쪽 끝: 카카오톡 · 인스타그램 · 스마트스토어 (하단에서 옮겨옴) -->
-        <div class="nav-social">
-            <a href="http://pf.kakao.com/_dCuKC/chat" target="_blank" rel="noopener" aria-label="카카오톡 채팅하기"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5.5" fill="#FEE500"/><path fill="#3A1D1D" transform="translate(12 12.3) scale(0.64) translate(-12 -11.7)" d="M12 4C7.03 4 3 7.14 3 11.02c0 2.45 1.63 4.6 4.09 5.85-.18.63-.65 2.35-.74 2.72-.12.46.17.45.35.33.15-.1 2.3-1.56 3.23-2.2.67.1 1.36.15 2.07.15 4.97 0 9-3.14 9-7.02S16.97 4 12 4z"/></svg></a>
-            <a href="https://www.instagram.com/coffee_stretto/" target="_blank" rel="noopener" aria-label="인스타그램"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><defs><radialGradient id="sfIgGrad" cx="0.3" cy="1.07" r="1.3"><stop offset="0" stop-color="#FFDD55"/><stop offset="0.1" stop-color="#FFDD55"/><stop offset="0.5" stop-color="#FF543E"/><stop offset="1" stop-color="#C837AB"/></radialGradient></defs><rect width="24" height="24" rx="5.5" fill="url(#sfIgGrad)"/><rect x="5.6" y="5.6" width="12.8" height="12.8" rx="3.8" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="15.7" cy="8.3" r="0.95" fill="#fff"/></svg></a>
-            <a href="https://blog.naver.com/coffee_stretto" target="_blank" rel="noopener" aria-label="네이버 블로그"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5.5" fill="#03C75A"/><rect x="6.9" y="5.2" width="2.5" height="13.4" rx="0.6" fill="#fff"/><circle cx="13.2" cy="14.3" r="3.7" fill="none" stroke="#fff" stroke-width="2.5"/></svg></a>
-            <a href="https://smartstore.naver.com/stretto_coffeefactory/" target="_blank" rel="noopener" aria-label="네이버 스마트스토어"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5.5" fill="#03C75A"/><path d="M8.4 6v3.6a3.6 3.6 0 0 0 7.2 0V6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path fill="#fff" d="M14.6 18.2v-3.8h1.05l1.85 2.45v-2.45h1.05v3.8h-1.05l-1.85-2.45v2.45z"/></svg></a>
         </div>
     </nav>
 
@@ -4290,9 +4291,18 @@ a.manual-page:hover { transform: translateY(-3px); }
                     <a href="https://forms.gle/KGLnCZmeeydRtSKS8" target="_blank" rel="noopener">머신 수리 <span class="sf-l2">신청서 작성 <span class="sf-arrow" aria-hidden="true">↗</span></span></a>
                 </div>
             </div>
-            <a class="sf-cta" href="http://pf.kakao.com/_dCuKC/chat" target="_blank" rel="noopener">
-                <span class="sf-cta-btn"><svg class="sf-cta-kakao" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5.5" fill="#FEE500"/><path fill="#3A1D1D" transform="translate(12 12.3) scale(0.64) translate(-12 -11.7)" d="M12 4C7.03 4 3 7.14 3 11.02c0 2.45 1.63 4.6 4.09 5.85-.18.63-.65 2.35-.74 2.72-.12.46.17.45.35.33.15-.1 2.3-1.56 3.23-2.2.67.1 1.36.15 2.07.15 4.97 0 9-3.14 9-7.02S16.97 4 12 4z"/></svg>카카오톡으로 상담하기</span>
-            </a>
+            <!-- 상담 칸: 위 아이콘 4개(카카오톡 · 인스타그램 · 블로그 · 스마트스토어, 12/8 회장님: 맨 위 메뉴 줄에서 옮겨옴) + 아래 카카오톡 상담 -->
+            <div class="sf-contact">
+                <div class="sf-social">
+                <a href="http://pf.kakao.com/_dCuKC/chat" target="_blank" rel="noopener" aria-label="카카오톡 채팅하기"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5.5" fill="#FEE500"/><path fill="#3A1D1D" transform="translate(12 12.3) scale(0.64) translate(-12 -11.7)" d="M12 4C7.03 4 3 7.14 3 11.02c0 2.45 1.63 4.6 4.09 5.85-.18.63-.65 2.35-.74 2.72-.12.46.17.45.35.33.15-.1 2.3-1.56 3.23-2.2.67.1 1.36.15 2.07.15 4.97 0 9-3.14 9-7.02S16.97 4 12 4z"/></svg></a>
+                <a href="https://www.instagram.com/coffee_stretto/" target="_blank" rel="noopener" aria-label="인스타그램"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><defs><radialGradient id="sfIgGrad" cx="0.3" cy="1.07" r="1.3"><stop offset="0" stop-color="#FFDD55"/><stop offset="0.1" stop-color="#FFDD55"/><stop offset="0.5" stop-color="#FF543E"/><stop offset="1" stop-color="#C837AB"/></radialGradient></defs><rect width="24" height="24" rx="5.5" fill="url(#sfIgGrad)"/><rect x="5.6" y="5.6" width="12.8" height="12.8" rx="3.8" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="15.7" cy="8.3" r="0.95" fill="#fff"/></svg></a>
+                <a href="https://blog.naver.com/coffee_stretto" target="_blank" rel="noopener" aria-label="네이버 블로그"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5.5" fill="#03C75A"/><rect x="6.9" y="5.2" width="2.5" height="13.4" rx="0.6" fill="#fff"/><circle cx="13.2" cy="14.3" r="3.7" fill="none" stroke="#fff" stroke-width="2.5"/></svg></a>
+                <a href="https://smartstore.naver.com/stretto_coffeefactory/" target="_blank" rel="noopener" aria-label="네이버 스마트스토어"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="5.5" fill="#03C75A"/><path d="M8.4 6v3.6a3.6 3.6 0 0 0 7.2 0V6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path fill="#fff" d="M14.6 18.2v-3.8h1.05l1.85 2.45v-2.45h1.05v3.8h-1.05l-1.85-2.45v2.45z"/></svg></a>
+                </div>
+                <a class="sf-cta" href="http://pf.kakao.com/_dCuKC/chat" target="_blank" rel="noopener">
+                    <span class="sf-cta-btn"><svg class="sf-cta-kakao" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5.5" fill="#FEE500"/><path fill="#3A1D1D" transform="translate(12 12.3) scale(0.64) translate(-12 -11.7)" d="M12 4C7.03 4 3 7.14 3 11.02c0 2.45 1.63 4.6 4.09 5.85-.18.63-.65 2.35-.74 2.72-.12.46.17.45.35.33.15-.1 2.3-1.56 3.23-2.2.67.1 1.36.15 2.07.15 4.97 0 9-3.14 9-7.02S16.97 4 12 4z"/></svg>카카오톡으로 상담하기</span>
+                </a>
+            </div>
         </div>
 
         <!-- 가운데: 일러스트 한 장 (왼쪽 끝 = 위 아이콘 시작선, 오른쪽 끝 = 상담 버튼 끝선, 아래 선 위에 서 있게) -->

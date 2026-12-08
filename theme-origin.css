@@ -1338,3 +1338,9 @@ html .faq-case-title { font-size: 15px; font-weight: 700; color: var(--og-text);
 html .faq-case-group:first-of-type .faq-case-title { margin-top: 6px; }
 html .faq-case-note { font-size: 15px; line-height: 1.7; color: var(--og-muted); margin: 0 0 12px; word-break: keep-all; }
 html .faq-case-group .faq-item ~ .faq-case-note { margin: 14px 0 0; }
+/* 맨 위 메뉴: 아이콘 4개를 푸터로 옮기고 메뉴 묶음을 오른쪽 끝에 붙임 (12/8 회장님) — 마지막 글자 끝 = 화면 오른쪽 여백선 */
+@media (min-width: 769px) {
+    html .nav-links { flex: 1 1 auto; justify-content: flex-end; }
+    html .nav-links > .nav-group:last-of-type > .nav-group-title { padding-right: 0; }
+    html .nav-links > .nav-group:last-of-type > .nav-sub { left: auto; right: -5px; } /* 오른쪽 끝 묶음 상자가 화면 밖으로 나가지 않게 */
+}
