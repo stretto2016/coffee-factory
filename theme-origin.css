@@ -1402,6 +1402,9 @@ html #faq .faq-item summary .faq-q { display: block; }
 html #faq .faq-item summary .faq-preview { margin-top: 10px; white-space: pre-line; /* 12/8 회장님: 접혀 있어도 줄바꿈·문단 유지 */ display: block; max-height: 3.3em; /* 12/8 회장님: 모든 답 미리보기는 두 줄까지(1.65 × 2), 끝은 "···"로 줄임 */ overflow: hidden; text-overflow: clip; line-height: 1.65; }
 html #faq .faq-item[open] summary .faq-preview { display: none; }
 html #faq .faq-answer { padding: 0 52px 26px 26px; }
+/* 12/8 회장님: 접혀 있을 때 파란 화살표는 미리보기 둘째 줄 끝에 오른쪽(>)을 보게 둔다(펼치면 오른쪽 위 화살표 그대로) */
+html #faq .faq-item:not([open]) summary:has(.faq-preview)::after { display: none; }
+html #faq .faq-item summary .faq-go { display: inline-block; width: 7px; height: 7px; margin-left: 7px; border-top: 2px solid #AAD5DB; border-right: 2px solid #AAD5DB; transform: rotate(45deg); vertical-align: 1px; }
 @media (max-width: 760px) {
     html #faq .faq-group, html #faq .faq-case-group { grid-template-columns: 1fr; gap: 12px; }
     html #faq .faq-item summary, html #faq .faq-item summary:has(.faq-preview) { padding: 20px 44px 20px 20px; }

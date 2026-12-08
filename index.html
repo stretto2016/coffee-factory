@@ -2034,7 +2034,7 @@ a.manual-page:hover { transform: translateY(-3px); }
     <!-- Origin 풍 테마 (미리보기 검토 중). 아래 한 줄을 지우면 예전 모습으로, theme-lacabra.css 로 바꾸면 La Cabra 시안으로 -->
     <link rel="stylesheet" href="finder-game.css?v=17">
     <link rel="stylesheet" href="cafe-game.css?v=5">
-    <link rel="stylesheet" href="theme-origin.css?v=20261208t"><!-- 테마를 고치면 v= 뒤를 바꿔 옛 파일 캐시를 막는다 -->
+    <link rel="stylesheet" href="theme-origin.css?v=20261208u"><!-- 테마를 고치면 v= 뒤를 바꿔 옛 파일 캐시를 막는다 -->
     <!-- 미리보기 화면에 Vercel 도구(INP Issue 같은 알림 상자)가 뜨지 않게 숨김 — 실제 사이트에는 원래 없는 것 (11/21 아내분 요청) -->
     <style>vercel-live-feedback, #vercel-live-feedback, [data-vercel-toolbar], vercel-toolbar { display: none !important; }</style>
 </head>
@@ -3352,7 +3352,7 @@ a.manual-page:hover { transform: translateY(-3px); }
                 <details class="faq-item">
                     <summary>바리스타 교육은 어디에서 어떻게 진행되나요?</summary>
                     <div class="faq-answer">
-                        <p>매장에 직접 방문하여, 매장에서 사용하는 머신과 원두로 맞춤형 교육을 진행합니다.</p>
+                        <p>매장에 직접 방문하여, <span style="color: #E03C31;">매장에서 사용하는 머신과 원두로 맞춤형 교육</span>을 진행합니다.</p>
                         <a href="/education" data-route="education" class="faq-more">바리스타 교육 보기 ↗</a>
                     </div>
                 </details>
@@ -3362,7 +3362,7 @@ a.manual-page:hover { transform: translateY(-3px); }
                 <span class="section-subtitle">Espresso</span>
                 <h2 class="faq-group-title">에스프레소 추출</h2>
                 <details class="faq-item">
-                    <summary>커피 맛이 이상할 때는 어떻게 조정하나요?</summary>
+                    <summary>커피 맛은 어떻게 조정하나요?</summary>
                     <div class="faq-answer">
                         <p>한 가지 방법으로 해결되지 않는 경우가 많습니다.<br>아래 질문에서 맛에 맞는 항목을 찾아 위에서부터 차례로 시도하고, 한 번 바꿀 때마다 두 잔으로 확인해 주세요.<br>도징량 · 추출량 · 온도는 한 번에 하나씩만 바꿉니다.</p>
                         <p class="faq-sub">이 순서로 확인합니다</p>
@@ -3434,7 +3434,7 @@ a.manual-page:hover { transform: translateY(-3px); }
                     </div>
                 </details>
                 <details class="faq-item">
-                    <summary>시다 · 짜다 · 끝맛이 짧아요 *과소추출</summary>
+                    <summary>신맛, 짠맛, 끝맛이 짧아요 *과소추출</summary>
                     <div class="faq-answer">
                         <p class="faq-sub">차례로 시도</p>
                         <ol class="faq-list">
@@ -4158,11 +4158,16 @@ a.manual-page:hover { transform: translateY(-3px); }
                 pv._w = w;
                 pv.textContent = '';
                 pv._orig.forEach(function (n) { pv.appendChild(n.cloneNode(true)); });
+                // 12/8 회장님: 파란 화살표는 미리보기 둘째 줄 끝에 오른쪽(>)을 보게 둔다
+                function goArrow() { var g = document.createElement('span'); g.className = 'faq-go'; g.setAttribute('aria-hidden', 'true'); return g; }
+                var tail = goArrow();
+                pv.appendChild(tail);
                 if (pv.scrollHeight <= pv.clientHeight + 1) return;
+                pv.removeChild(tail);
                 var tns = [], tw = document.createTreeWalker(pv, NodeFilter.SHOW_TEXT), tn;
                 while ((tn = tw.nextNode())) tns.push({ n: tn, t: tn.nodeValue });
                 var total = tns.reduce(function (s, x) { return s + x.t.length; }, 0);
-                var dots = document.createElement('span'); dots.className = 'faq-dots'; dots.textContent = ' ···';
+                var dots = document.createElement('span'); dots.className = 'faq-dots'; dots.textContent = ' ···'; dots.appendChild(goArrow());
                 function keep(k) {
                     var left = k;
                     tns.forEach(function (x) { var take = Math.max(0, Math.min(x.t.length, left)); x.n.nodeValue = x.t.slice(0, take); left -= take; });
