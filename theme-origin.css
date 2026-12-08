@@ -1377,16 +1377,3 @@ html #faq .faq-answer p, html #faq .faq-answer .faq-list li { font-size: 13px !i
 html #faq .faq-answer .faq-table { font-size: 12.5px; }
 html #faq .faq-answer .faq-table th { font-size: 12px; }
 @media (max-width: 760px) { html #faq .faq-answer .faq-table td:not(:first-child)::before { font-size: 10.5px; } }
-
-/* 12/8 회장님: 참고 그림처럼 카테고리 제목은 왼쪽, 질문 목록은 오른쪽 (컴퓨터만, 휴대폰은 위아래 그대로).
-   전체 폭을 넓혀 오른쪽 질문 칸은 예전 폭(880)과 비슷하게 유지. 맨 위 회색 칸 안의 카테고리 · 검색창은 예전 폭 그대로 */
-@media (min-width: 1101px) {
-    html .faq-wrap { max-width: 1240px; }
-    html .faq-hero > * { max-width: 880px; margin-left: auto; margin-right: auto; }
-    html .faq-hero > .faq-search { margin: 0 auto; }
-    html .faq-group { position: relative; padding-left: 340px; min-height: 96px; }
-    html .faq-group > .section-subtitle { position: absolute; left: 0; top: 0; width: 290px; margin: 0; }
-    html .faq-group > .faq-group-title { position: absolute; left: 0; top: 22px; width: 290px; margin: 0; }
-    html .faq-group > .faq-case-group:first-of-type .faq-case-title { margin-top: 0; }
-    html #faq-cases > .section-subtitle { top: 0; } html #faq-cases > .faq-group-title { top: 22px; } /* 12/8 회장님: 모든 카테고리 이름 맨 위를 첫 질문 맨 위(윗선)와 같은 높이로 */
-}
