@@ -4129,6 +4129,10 @@ a.manual-page:hover { transform: translateY(-3px); }
                 var pv = document.createElement('span'); pv.className = 'faq-preview'; pv.textContent = txt;
                 sum.appendChild(q); sum.appendChild(pv);
             });
+            // 12/8 회장님: 리뷰 화면(미리보기 ?review)에서는 글을 읽으며 고치시도록 모든 답을 펼쳐 둔다. 손님 화면(실제 사이트)은 접힌 그대로
+            if (/(^|[?&])review(=|&|$)/.test(location.search) && !/(^|\.)stretto\.co\.kr$/i.test(location.hostname)) {
+                items.forEach(function (d) { d.open = true; });
+            }
             var found = [];
             function openItem(d) {
                 d.open = true;
