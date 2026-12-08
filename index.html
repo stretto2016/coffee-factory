@@ -4147,7 +4147,37 @@ a.manual-page:hover { transform: translateY(-3px); }
                 });
                 while (pv.lastChild) { var lc = pv.lastChild, lt = lc.textContent.replace(/\s+$/, ''); if (lt) { lc.textContent = lt; break; } pv.removeChild(lc); }
                 sum.appendChild(q); sum.appendChild(pv);
+                // 12/8 회장님: 두 줄 넘는 답은 끝을 "…" 대신 "···"로 줄인다
+                pv._orig = Array.prototype.map.call(pv.childNodes, function (n) { return n.cloneNode(true); });
+                pv._w = -1;
+                if (window.ResizeObserver) new ResizeObserver(function () { faqClamp(pv); }).observe(pv);
             });
+            function faqClamp(pv) {
+                var w = pv.clientWidth;
+                if (!w || w === pv._w) return;
+                pv._w = w;
+                pv.textContent = '';
+                pv._orig.forEach(function (n) { pv.appendChild(n.cloneNode(true)); });
+                if (pv.scrollHeight <= pv.clientHeight + 1) return;
+                var tns = [], tw = document.createTreeWalker(pv, NodeFilter.SHOW_TEXT), tn;
+                while ((tn = tw.nextNode())) tns.push({ n: tn, t: tn.nodeValue });
+                var total = tns.reduce(function (s, x) { return s + x.t.length; }, 0);
+                var dots = document.createElement('span'); dots.className = 'faq-dots'; dots.textContent = ' ···';
+                function keep(k) {
+                    var left = k;
+                    tns.forEach(function (x) { var take = Math.max(0, Math.min(x.t.length, left)); x.n.nodeValue = x.t.slice(0, take); left -= take; });
+                    for (var i = tns.length - 1; i >= 0; i--) { var v = tns[i].n.nodeValue, s = v.replace(/\s+$/, ''); tns[i].n.nodeValue = s; if (s) break; }
+                    pv.appendChild(dots);
+                    return pv.scrollHeight <= pv.clientHeight + 1;
+                }
+                var lo = 0, hi = total;
+                while (lo < hi) { var mid = Math.ceil((lo + hi) / 2); if (keep(mid)) lo = mid; else hi = mid - 1; }
+                keep(lo);
+                // "···"만 따로 다음 줄로 떨어지면 앞 글자를 조금 줄여서 같은 줄에 붙인다
+                var pl = pv.getBoundingClientRect().left;
+                while (lo > 0) { var r = dots.getClientRects()[dots.getClientRects().length - 1]; if (!r || r.left - pl > 12) break; lo--; keep(lo); }
+            }
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { document.querySelectorAll('#faq .faq-preview').forEach(function (p) { if (p._orig) { p._w = -1; faqClamp(p); } }); });
             // 12/8 회장님: 리뷰 화면도 손님 화면처럼 모든 답을 접어 둔다(펼쳐 두기는 "접어봐" 요청으로 그만둠)
             var found = [];
             function openItem(d) {
