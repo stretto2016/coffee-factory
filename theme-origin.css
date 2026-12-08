@@ -1396,20 +1396,18 @@ html #faq .faq-item, html #faq .faq-group .faq-item:last-of-type { border: 0; ba
 html #faq .faq-item[open] { grid-column: 1 / -1; }
 html #faq .faq-item.is-found { background: rgba(170, 213, 219, .28); }
 html #faq .faq-item summary, html #faq .faq-item summary:has(.faq-preview) { display: block; padding: 24px 52px 24px 26px; }
-html #faq .faq-item summary::after { top: 32px; right: 24px; transform: rotate(45deg); }
+html #faq .faq-item summary::after { top: 26px; right: 24px; transform: rotate(45deg); } /* 12/8 회장님: 접힌 화살표는 질문 첫 줄 글자 높이 정가운데 (컴퓨터, 화면으로 재어 맞춤) */
 html #faq .faq-item[open] summary::after { top: 36px; transform: rotate(-135deg); }
 html #faq .faq-item summary .faq-q { display: block; }
 html #faq .faq-item summary .faq-preview { margin-top: 10px; white-space: pre-line; /* 12/8 회장님: 접혀 있어도 줄바꿈·문단 유지 */ display: block; max-height: 3.3em; /* 12/8 회장님: 모든 답 미리보기는 두 줄까지(1.65 × 2), 끝은 "···"로 줄임 */ overflow: hidden; text-overflow: clip; line-height: 1.65; }
 html #faq .faq-item[open] summary .faq-preview { display: none; }
 html #faq .faq-answer { padding: 0 52px 26px 26px; }
-/* 12/8 회장님: 접혀 있을 때 파란 아래 화살표는 카드 오른쪽 아래(미리보기 마지막 줄 높이)에 둔다(펼치면 오른쪽 위 위쪽 화살표 그대로) */
-html #faq .faq-item:not([open]) summary:has(.faq-preview)::after { top: auto; bottom: 32px; right: 24px; transform: rotate(45deg); }
-@media (max-width: 760px) { html #faq .faq-item:not([open]) summary:has(.faq-preview)::after { top: auto; bottom: 28px; right: 20px; } }
+/* 12/8 회장님: 접힌 파란 아래 화살표는 맨 처음처럼 오른쪽 위, 질문 첫 줄 글자 높이의 정가운데 (오른쪽 아래 배치는 그만둠) */
 html #faq .faq-item summary .faq-go { display: inline-block; width: 7px; height: 7px; margin-left: 7px; border-top: 2px solid #AAD5DB; border-right: 2px solid #AAD5DB; transform: rotate(45deg); vertical-align: 1px; }
 @media (max-width: 760px) {
     html #faq .faq-group, html #faq .faq-case-group { grid-template-columns: 1fr; gap: 12px; }
     html #faq .faq-item summary, html #faq .faq-item summary:has(.faq-preview) { padding: 20px 44px 20px 20px; }
-    html #faq .faq-item summary::after { top: 23px; right: 20px; } /* 12/8 회장님: 접힌 화살표를 질문 첫 줄 높이 가운데에 */
+    html #faq .faq-item summary::after { top: 21.5px; right: 20px; } /* 12/8 회장님: 접힌 화살표를 질문 첫 줄 글자 높이 정가운데에 (화면으로 재어 맞춤) */
     html #faq .faq-item[open] summary::after { top: 31px; }
     html #faq .faq-answer { padding: 0 20px 22px 20px; }
 }
