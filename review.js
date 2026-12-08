@@ -398,8 +398,12 @@ function setPicking() {
   btn.classList.toggle('rv-on', picking);
   btn.querySelector('.rv-mode-txt').textContent = picking ? '고치기 켜짐' : '고치기 꺼짐';
   document.documentElement.classList.toggle('rv-picking', picking);
+  if (picking) openAllFaq();
   if (!picking) { drawHover(null); hideBubble(); selected = null; renderList(); }
 }
+
+/* 고치기 모드에서는 질문을 눌러 열 수 없으니, 자주 묻는 질문 답을 모두 펼쳐 둔다 */
+function openAllFaq() { document.querySelectorAll('details.faq-item').forEach((d) => { d.open = true; }); }
 
 /* ---------- 6. 목록 & 메모 작성 폼 ---------- */
 const openList = () => comments.filter((c) => !isDone(c));
@@ -1646,6 +1650,7 @@ function start() {
   buildPanel();
   attachPicker();
   document.documentElement.classList.add('rv-picking');
+  openAllFaq();
   renderList();
 
   signInAnonymously(auth)
