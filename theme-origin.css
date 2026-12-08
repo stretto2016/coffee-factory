@@ -1378,6 +1378,8 @@ html #faq .faq-answer p, html #faq .faq-answer .faq-list li { font-size: 13px !i
 html #faq .faq-answer .faq-table { font-size: 12.5px; }
 html #faq .faq-answer .faq-table th { font-size: 12px; }
 @media (max-width: 760px) { html #faq .faq-answer .faq-table td:not(:first-child)::before { font-size: 10.5px; } }
+/* 12/8 회장님: 펼친 답 글씨도 접었을 때 미리보기 줄과 같은 회색 (빨간 글씨는 각자 색 그대로) — 컴퓨터·휴대폰 공통 */
+html #faq .faq-answer p, html #faq .faq-answer .faq-list li, html #faq .faq-answer .faq-table, html #faq .faq-answer .faq-table th, html #faq .faq-answer .faq-table td:first-child, html #faq .faq-answer .faq-sub, html #faq .faq-answer .faq-signs strong { color: var(--og-muted); }
 
 /* 12/8 회장님: 자주 묻는 질문을 보내 주신 그림처럼 카드 두 줄 배치로 (질문 + 회색 미리보기 세 줄, 테두리 대신 옅은 그림자)
    카드를 누르면 그 카드가 가로 가득 넓어지며 답이 펼쳐진다. 휴대폰은 한 줄에 카드 하나 */
