@@ -1385,8 +1385,8 @@ html #faq .faq-answer .faq-table th { font-size: 12px; }
     html .faq-hero > * { max-width: 880px; margin-left: auto; margin-right: auto; }
     html .faq-hero > .faq-search { margin: 0 auto; }
     html .faq-group { position: relative; padding-left: 340px; min-height: 96px; }
-    html .faq-group > .section-subtitle { position: absolute; left: 0; top: 24px; width: 290px; margin: 0; }
-    html .faq-group > .faq-group-title { position: absolute; left: 0; top: 46px; width: 290px; margin: 0; }
+    html .faq-group > .section-subtitle { position: absolute; left: 0; top: 0; width: 290px; margin: 0; }
+    html .faq-group > .faq-group-title { position: absolute; left: 0; top: 22px; width: 290px; margin: 0; }
     html .faq-group > .faq-case-group:first-of-type .faq-case-title { margin-top: 0; }
-    html #faq-cases > .section-subtitle { top: 0; } html #faq-cases > .faq-group-title { top: 22px; } /* 사례 묶음은 맨 위 '에스프레소 추출' 작은 제목과 줄맞춤 */
+    html #faq-cases > .section-subtitle { top: 0; } html #faq-cases > .faq-group-title { top: 22px; } /* 12/8 회장님: 모든 카테고리 이름 맨 위를 첫 질문 맨 위(윗선)와 같은 높이로 */
 }
