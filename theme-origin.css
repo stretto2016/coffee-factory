@@ -1398,7 +1398,7 @@ html #faq .faq-item summary, html #faq .faq-item summary:has(.faq-preview) { dis
 html #faq .faq-item summary::after { top: 32px; right: 24px; transform: rotate(45deg); }
 html #faq .faq-item[open] summary::after { top: 36px; transform: rotate(-135deg); }
 html #faq .faq-item summary .faq-q { display: block; }
-html #faq .faq-item summary .faq-preview { margin-top: 10px; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; line-height: 1.65; }
+html #faq .faq-item summary .faq-preview { margin-top: 10px; white-space: pre-line; /* 12/8 회장님: 접혀 있어도 줄바꿈·문단 유지 */ display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; line-height: 1.65; }
 html #faq .faq-item[open] summary .faq-preview { display: none; }
 html #faq .faq-answer { padding: 0 52px 26px 26px; }
 @media (max-width: 760px) {
