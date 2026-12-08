@@ -1821,10 +1821,12 @@ section[id] { scroll-margin-top: 80px; }
 .home-product-grid .product-desc { display: none; }
 .home-product-grid .product-meta { margin-top: 6px; }
 /* 메인 원두 칸 맨 오른쪽: 원두 구매 칸 (12/8 회장님) — 원두 사진과 같은 정사각형 */
-.home-buy-tile { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; aspect-ratio: 1 / 1; background: #F6F6F6; color: #202020; font-size: 16px; font-weight: 600; text-decoration: none; transition: background .25s ease; }
-.home-buy-tile span { color: #AAD5DB; transition: transform .25s ease; }
+.home-buy-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; width: 100%; aspect-ratio: 1 / 1; padding: 0 16px; box-sizing: border-box; background: #F6F6F6; color: #202020; text-align: center; text-decoration: none; word-break: keep-all; transition: background .25s ease; }
+.home-buy-text { font-size: 15px; font-weight: 400; line-height: 1.5; }
+.home-buy-go { font-size: 16px; font-weight: 600; }
+.home-buy-go span { display: inline-block; color: #AAD5DB; transition: transform .25s ease; }
 .home-buy-tile:hover { background: #EFEFEF; }
-.home-buy-tile:hover span { transform: translate(2px, -2px); }
+.home-buy-tile:hover .home-buy-go span { transform: translate(2px, -2px); }
 .home-finder { margin-top: 40px; display: flex; justify-content: space-between; align-items: center; gap: 24px;
     background: #ffffff; border-radius: 8px; padding: 26px 30px; color: var(--text-secondary); line-height: 1.7; }
 .home-finder strong { display: block; color: var(--text-primary); font-size: 1.1rem; margin-bottom: 2px; }
@@ -4854,7 +4856,7 @@ a.manual-page:hover { transform: translateY(-3px); }
                 if (homeGrid) {
                     const picks = homePicked.filter(Boolean);
                     homeGrid.innerHTML = (picks.length ? picks : homeFirst4).join('')
-                        + '<div class="product-card home-buy-card"><a href="/beans" data-route="beans" class="home-buy-tile">원두 구매 <span aria-hidden="true">↗</span></a></div>';
+                        + '<div class="product-card home-buy-card"><a href="/beans" data-route="beans" class="home-buy-tile"><span class="home-buy-text">더욱 다양한 원두가 준비되어 있어요.</span><span class="home-buy-go">원두 보러 가기 <span aria-hidden="true">↗</span></span></a></div>';
                 }
                 // 드립백 상품이 없으면 네이버 스토어 안내 한 줄을 보여준다
                 const dripEmpty = document.getElementById('shop-dripbag-empty');
