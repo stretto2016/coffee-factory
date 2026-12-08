@@ -1377,3 +1377,27 @@ html #faq .faq-answer p, html #faq .faq-answer .faq-list li { font-size: 13px !i
 html #faq .faq-answer .faq-table { font-size: 12.5px; }
 html #faq .faq-answer .faq-table th { font-size: 12px; }
 @media (max-width: 760px) { html #faq .faq-answer .faq-table td:not(:first-child)::before { font-size: 10.5px; } }
+
+/* 12/8 회장님: 자주 묻는 질문을 보내 주신 그림처럼 카드 두 줄 배치로 (질문 + 회색 미리보기 세 줄, 테두리 대신 옅은 그림자)
+   카드를 누르면 그 카드가 가로 가득 넓어지며 답이 펼쳐진다. 휴대폰은 한 줄에 카드 하나 */
+html #faq .faq-group, html #faq .faq-case-group { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; } /* 같은 줄 카드는 높이를 맞춤 */
+html #faq .faq-group > :not(.faq-item), html #faq .faq-case-group > :not(.faq-item) { grid-column: 1 / -1; }
+html #faq .faq-group > .section-subtitle, html #faq .faq-group > .faq-group-title, html #faq .faq-case-group > .faq-case-title { margin-bottom: 0; }
+html #faq .faq-group > .faq-group-title { margin-bottom: 4px; }
+html #faq .faq-item, html #faq .faq-group .faq-item:last-of-type { border: 0; background: #ffffff; border-radius: 8px; box-shadow: 0 2px 10px rgba(0, 0, 0, .08); min-width: 0; }
+html #faq .faq-item[open] { grid-column: 1 / -1; }
+html #faq .faq-item.is-found { background: rgba(170, 213, 219, .28); }
+html #faq .faq-item summary, html #faq .faq-item summary:has(.faq-preview) { display: block; padding: 24px 52px 24px 26px; }
+html #faq .faq-item summary::after { top: 32px; right: 24px; transform: rotate(45deg); }
+html #faq .faq-item[open] summary::after { top: 36px; transform: rotate(-135deg); }
+html #faq .faq-item summary .faq-q { display: block; }
+html #faq .faq-item summary .faq-preview { margin-top: 10px; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; line-height: 1.65; }
+html #faq .faq-item[open] summary .faq-preview { display: none; }
+html #faq .faq-answer { padding: 0 52px 26px 26px; }
+@media (max-width: 760px) {
+    html #faq .faq-group, html #faq .faq-case-group { grid-template-columns: 1fr; gap: 12px; }
+    html #faq .faq-item summary, html #faq .faq-item summary:has(.faq-preview) { padding: 20px 44px 20px 20px; }
+    html #faq .faq-item summary::after { top: 27px; right: 20px; }
+    html #faq .faq-item[open] summary::after { top: 31px; }
+    html #faq .faq-answer { padding: 0 20px 22px 20px; }
+}
