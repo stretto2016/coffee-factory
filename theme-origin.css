@@ -578,7 +578,7 @@ html .faq-group[hidden] { display: none; }
 }
 /* 12/7 회장님: 질문 검색창 (돋보기, 카테고리 버튼 위). 테두리 없이 연한 회색 알약 */
 html .faq-search { margin: 0 0 28px; }
-html .faq-search-box { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px; background: var(--og-chip); border-radius: 40px; cursor: text; }
+html .faq-search-box { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 20px; background: #ffffff; box-shadow: 0 2px 10px rgba(0, 0, 0, .08); border-radius: 40px; cursor: text; } /* 12/8 회장님: 회색 빼고 흰색 (테두리 대신 옅은 그림자) */
 html .faq-search-icon { flex: none; color: var(--og-muted); }
 html .faq-search-input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 15px; color: var(--og-text); padding: 1px 0 0; line-height: 1; }
 html .faq-search-input::placeholder { color: var(--og-muted); }
@@ -603,8 +603,8 @@ html .faq-item { border-top: 1px solid #DDDDDD; }
 html .faq-group .faq-item:last-of-type { border-bottom: 1px solid #DDDDDD; }
 html .faq-item summary { list-style: none; cursor: pointer; position: relative; padding: 22px 44px 22px 0; font-size: 17px; font-weight: 400; color: var(--og-text); word-break: keep-all; }
 html .faq-item summary::-webkit-details-marker { display: none; }
-html .faq-item summary::after { content: "+"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: 24px; font-weight: 300; color: var(--og-muted); }
-html .faq-item[open] summary::after { content: "−"; }
+html .faq-item summary::after { content: ""; position: absolute; right: 10px; top: 50%; width: 9px; height: 9px; border-right: 2px solid #AAD5DB; border-bottom: 2px solid #AAD5DB; transform: translateY(-70%) rotate(45deg); transition: transform .2s; } /* 12/8 회장님: + 대신 스트레토 블루 아래 화살표 */
+html .faq-item[open] summary::after { transform: translateY(-30%) rotate(-135deg); }
 html .faq-answer { padding: 0 44px 24px 0; }
 html .faq-answer p { font-size: 15.5px; line-height: 1.8; color: #3a3a3a; margin: 0 0 12px; word-break: keep-all; text-align: left; }
 /* 12/8 회장님: 질문 아래 답 첫 줄을 회색 한 줄로 미리보기 (넘치면 … 처리, 펼치면 숨김) */
