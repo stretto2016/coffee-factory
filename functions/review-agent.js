@@ -4,7 +4,7 @@
 //   · 대화창에 말을 걸거나 (📍 위치 · 🖍 그림 · 📎 사진 · 🔗 링크 첨부)
 //   · 글자를 바로 고치거나 사진을 바꾸면
 // 이 프로그램이 그 내용을 받아 Claude에게 넘기고, Claude가 고친 파일을
-// 미리보기 브랜치(preview/site-redesign)에만 올린다. 1~2분 뒤 Vercel 미리보기에 보인다.
+// 미리보기 브랜치(preview/site-redesign)에만 올린다. 모아서 올리므로(3분 조용 / 최대 10분) 몇 분 뒤 Vercel 미리보기에 보인다.
 //
 // 실제 사이트(main 브랜치 · stretto.co.kr)에는 절대 올리지 않는다.
 //   - 작업은 별도 사본 폴더(C:\stretto-agent\site)에서만 한다.
@@ -105,9 +105,27 @@ function ensureClone() {
   fs.writeFileSync(path.join(WORK, ".git", "hooks", "pre-push"), PRE_PUSH);
 }
 
+// 12-09 사장님: Vercel 무료 요금제는 하루 배포 100번 한도라, 고친 것을 바로 올리지 않고 모아서 올린다.
+//   사본 폴더에 커밋만 해 두고, 회장님이 3분 동안 새 요청이 없으면 / 첫 커밋 뒤 길어도 10분이면 한 번에 push.
+//   되돌리기도 같은 방식. 실제 사이트 반영 요청은 기다리지 않고 바로 올린다.
+const PUSH_QUIET_MS = 3 * 60 * 1000;
+const PUSH_MAX_MS = 10 * 60 * 1000;
+let firstUnpushedAt = 0, lastActivityAt = 0, pushTimer = null, pendingDeployRefs = [];
+function unpushed() {
+  try { return Number(git("rev-list", "--count", `origin/${BRANCH}..HEAD`)) || 0; } catch (_) { return 0; }
+}
+
 function syncClone() {
   git("fetch", "origin", BRANCH);
   try { git("fetch", "origin", "main", "--tags"); } catch (_) {}   // 실제 사이트와 비교용 (origin/main)
+  if (unpushed()) {
+    // 아직 안 올린(모아 둔) 커밋은 지키고, 고치다 만 파일만 버린 뒤 미리보기 최신 위에 다시 얹는다
+    git("checkout", "-f", BRANCH);
+    git("reset", "--hard"); git("clean", "-fd");
+    try { git("rebase", `origin/${BRANCH}`); }
+    catch (e) { try { git("rebase", "--abort"); } catch (_) {} log("모아 둔 커밋을 최신 위에 얹지 못함 — 그대로 둠", e.message); }
+    return;
+  }
   // -f: 작업 도중 컴퓨터가 꺼져 고치다 만 파일이 남아 있어도 버리고 시작한다 (그 요청은 시작할 때 다시 대기로 돌린다)
   git("checkout", "-f", "-B", BRANCH, `origin/${BRANCH}`);
   git("reset", "--hard", `origin/${BRANCH}`);
@@ -125,12 +143,41 @@ function pushWork() {
   }
 }
 
+// 모아 둔 커밋을 올리고, 그 사이 답장들의 "미리보기 준비됨" 표시를 이번 배포 하나로 확인한다
+function flushPush(why) {
+  clearTimeout(pushTimer); pushTimer = null;
+  const n = unpushed();
+  if (!n) { firstUnpushedAt = 0; return false; }
+  pushWork();
+  const head = git("rev-parse", "HEAD");
+  const refs = pendingDeployRefs.splice(0);
+  firstUnpushedAt = 0;
+  log(`미리보기에 올림 — 커밋 ${n}개 (${why})`);
+  if (refs.length) watchDeploy(head, refs);
+  return true;
+}
+function schedulePush() {
+  clearTimeout(pushTimer); pushTimer = null;
+  if (!unpushed()) return;
+  if (!firstUnpushedAt) firstUnpushedAt = Date.now();
+  const now = Date.now();
+  const quietAt = Math.max(lastActivityAt, firstUnpushedAt) + PUSH_QUIET_MS;
+  const maxAt = firstUnpushedAt + PUSH_MAX_MS;
+  const at = Math.min(quietAt, maxAt);
+  if (at <= now) {
+    if (running) { pushTimer = setTimeout(schedulePush, 5000); return; }   // 고치는 중에는 끝난 뒤 올린다
+    try { flushPush(at === maxAt ? "10분 지남" : "3분 조용함"); } catch (e) { log("미리보기 올리기 실패 — 1분 뒤 다시", e.message); pushTimer = setTimeout(schedulePush, 60000); }
+    return;
+  }
+  pushTimer = setTimeout(schedulePush, at - now + 200);
+}
+
 function commitIfChanged(summary) {
   if (!git("status", "--porcelain")) return null;
   git("add", "-A");
   const msg = `[리뷰 도우미] ${summary.replace(/\s+/g, " ").slice(0, 70)}\n\n아내분이 리뷰 화면에서 남긴 요청을 Claude가 반영 (미리보기 전용)\n\nCo-Authored-By: Claude <noreply@anthropic.com>`;
   git("commit", "-q", "-m", msg);
-  pushWork();
+  if (!firstUnpushedAt) firstUnpushedAt = Date.now();
   const sha = git("rev-parse", "--short", "HEAD");
   madeHere.add(sha);
   return sha;
@@ -180,6 +227,11 @@ const pendingComments = () => (TEST ? [] : comments.filter((c) => c.status !== "
 const askedComments = () => (TEST ? [] : comments.filter((c) => c.status !== "done" && c.agent === "asked"));
 
 let running = false, rerun = false, timer = null;
+// 회장님이 새 요청을 남길 때마다 "조용한 3분"을 다시 센다
+function noteActivity(list) {
+  const t = Math.max(0, ...list.map((c) => ms(c.createdAt)).filter((x) => x && Date.now() - x < 60 * 60 * 1000));
+  if (t > lastActivityAt) { lastActivityAt = t; if (pushTimer) schedulePush(); }
+}
 let pauseUntil = 0, loginNotified = false;   // Claude 로그인이 풀렸을 때는 요청을 그대로 두고 잠시 쉰다
 function schedule() {
   if (running) { rerun = true; return; }
@@ -286,7 +338,7 @@ async function buildPrompt(work, cmts, asked, dir) {
 
 const SYSTEM = `
 너는 스트레토 커피 팩토리 홈페이지 개편을 돕는 Claude다. 사장님의 아내분이 미리보기 사이트의 리뷰 화면 대화창에서 말을 건다.
-지금 작업 폴더는 홈페이지 저장소의 "미리보기 브랜치 전용 사본"이다. 파일만 고치면 커밋과 업로드는 도우미 프로그램이 알아서 하고, 1~2분 뒤 미리보기에 보인다.
+지금 작업 폴더는 홈페이지 저장소의 "미리보기 브랜치 전용 사본"이다. 파일만 고치면 커밋과 업로드는 도우미 프로그램이 알아서 한다. 업로드는 모아서 한다(회장님이 3분 동안 새 요청이 없을 때, 길어도 10분 안에). 그래서 고친 것이 미리보기 화면에 보이기까지 몇 분 걸린다 — 답장에서 "바로 보여요"라고 하지 말고, 필요하면 "몇 분 뒤 미리보기에 보여요"라고 쓴다.
 
 [실제 사이트 — 직접 올리지 않는다, 판단만 한다]
 - 너는 실제 사이트(stretto.co.kr, main 브랜치, Vercel production)에 직접 올리지 않는다. git commit/push/checkout/merge/reset/rebase/tag 는 쓰지 않는다. 커밋·업로드·실제 사이트 반영은 모두 도우미 프로그램이 한다.
@@ -439,7 +491,7 @@ async function saveHandoff(items, askedText) {
 
 async function reply(text, extra = {}) {
   const ref = await db.collection(CHAT).add({ site: SITE, role: "assistant", text, createdAt: TS(), ...extra });
-  if (extra.commit) watchDeploy(extra.commit, ref);
+  if (extra.commit) pendingDeployRefs.push(ref);   // 모아서 올릴 때 한꺼번에 확인
   return ref;
 }
 
@@ -459,12 +511,14 @@ function vercelToken(refresh) {
   } catch (_) { return null; }
 }
 
-async function watchDeploy(shortSha, ref) {
+async function watchDeploy(shortSha, refs) {
+  if (!Array.isArray(refs)) refs = [refs];
+  const mark = (data) => Promise.allSettled(refs.map((r) => r.update(data)));
   let token = vercelToken(false);
   if (!token) return;
   let full = shortSha;
   try { full = git("rev-parse", shortSha); } catch (_) {}
-  const until = Date.now() + 8 * 60 * 1000;
+  const until = Date.now() + 15 * 60 * 1000;
   let refreshed = false;
   while (Date.now() < until) {
     await new Promise((r) => setTimeout(r, 6000));
@@ -475,8 +529,8 @@ async function watchDeploy(shortSha, ref) {
       if (!res.ok) { log("Vercel 확인 실패", res.status); return; }
       const d = ((await res.json()).deployments || []).find((x) => x.meta && x.meta.githubCommitSha === full);
       const st = d && (d.state || d.readyState);
-      if (st === "READY") { await ref.update({ deployed: true, deployedAt: TS() }); log("미리보기 준비됨", shortSha); return; }
-      if (st === "ERROR" || st === "CANCELED") { await ref.update({ deployError: true }); log("미리보기 만들기 실패", shortSha); return; }
+      if (st === "READY") { await mark({ deployed: true, deployedAt: TS() }); log("미리보기 준비됨", shortSha.slice(0, 7)); return; }
+      if (st === "ERROR" || st === "CANCELED") { await mark({ deployError: true }); log("미리보기 만들기 실패", shortSha.slice(0, 7)); return; }
     } catch (e) { log("Vercel 확인 오류", e.message); }
   }
 }
@@ -549,6 +603,7 @@ async function goLive(askedText) {
   };
   progress("실제 홈페이지에 올릴 준비를 하는 중이에요");
   syncClone();
+  try { flushPush("실제 반영 요청 — 바로 올림"); } catch (e) { log("미리보기 올리기 실패", e.message); }
   const head = git("rev-parse", "HEAD"), main = git("rev-parse", "origin/main");
   if (head === main) { await reply("실제 홈페이지가 이미 미리보기와 똑같아서 더 올릴 것이 없어요."); return; }
   try { git("merge-base", "--is-ancestor", main, head); }
@@ -658,7 +713,7 @@ async function run() {
     for (const c of reverts) {
       try {
         git("revert", "--no-edit", c.commit);
-        pushWork();
+        if (!firstUnpushedAt) firstUnpushedAt = Date.now();
         const sha = git("rev-parse", "--short", "HEAD");
         if (c.replyId) await db.collection(CHAT).doc(c.replyId).update({ reverted: true }).catch(() => {});
         await reply("방금 바꾼 것을 원래대로 되돌렸어요.", { commit: sha, revertOf: c.commit });
@@ -761,6 +816,7 @@ async function run() {
   statusRef.set({ progress: "" }, { merge: true }).catch(() => {});
   if (finalChat !== "pending") { loginNotified = false; await beat("idle"); }
   else await beat();
+  schedulePush();
   if (rerun) schedule();
 }
 
@@ -801,13 +857,16 @@ function lock() {
 
   await beat("idle");
   setInterval(() => beat(), HEARTBEAT_MS);
+  schedulePush();   // 지난번에 모아 두고 못 올린 것이 있으면
 
   db.collection(CHAT).where("site", "==", SITE).onSnapshot((snap) => {
     chats = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => ms(a.createdAt) - ms(b.createdAt));
+    noteActivity(chats.filter((c) => c.role === "user"));
     schedule();
   }, (e) => log("대화 읽기 실패", e.message));
   db.collection(COMMENTS).where("site", "==", SITE).onSnapshot((snap) => {
     comments = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => ms(a.createdAt) - ms(b.createdAt));
+    noteActivity(comments);
     schedule();
   }, (e) => log("요청 읽기 실패", e.message));
 

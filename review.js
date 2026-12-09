@@ -1420,11 +1420,11 @@ function msgHtml(m) {
     let acts = '';
     if (m.commit) {
       // 미리보기가 다 만들어졌는지 (도우미가 Vercel 을 확인해 deployed 를 붙인다. 오래된 답장은 이미 됐다고 본다)
-      const old = m.createdAt && m.createdAt.toMillis && Date.now() - m.createdAt.toMillis() > 10 * 60 * 1000;
+      const old = m.createdAt && m.createdAt.toMillis && Date.now() - m.createdAt.toMillis() > 25 * 60 * 1000;
       const ready = m.deployed || (old && !m.deployError);
       const note = m.deployError ? '<span class="rv-msg-note rv-bad">미리보기를 만들지 못했어요. 사장님께 알려 주세요.</span>'
         : ready ? `<span class="rv-msg-note rv-ready">✅ 이제 보여요</span><button class="rv-mini rv-mini-go" data-reload>새로고침해서 보기</button>`
-        : '<span class="rv-msg-note rv-wait"><i></i>미리보기에 올리는 중이에요 (보통 30초쯤)</span>';
+        : '<span class="rv-msg-note rv-wait"><i></i>미리보기에 올릴 준비 중이에요 (몇 개씩 모아서 올려서 몇 분 걸려요)</span>';
       const undo = (!m.revertOf && !m.reverted) ? `<button class="rv-mini" data-revert="${esc(m.id)}">되돌리기</button>` : '';
       acts = m.reverted ? '<div class="rv-msg-acts"><span class="rv-reverted">↩ 되돌림</span></div>'
         : `<div class="rv-msg-acts">${note}${undo}</div>`;
@@ -1459,7 +1459,7 @@ function renderChat() {
       <ol>
         <li>화면에서 고칠 곳을 누르고 <b>💬 Claude에게 말하기</b><br>(또는 아래 <b>📍 위치</b> · <b>🖍 그리기</b>)</li>
         <li>“이 제목 더 작게, 한 줄로” 처럼 적고 보내기</li>
-        <li>1~2분 뒤 새로고침하면 바뀐 화면이 보여요</li>
+        <li>몇 분 뒤 ✅ 이제 보여요 가 뜨면 새로고침해서 보세요</li>
       </ol>
       <p>다른 사이트 링크나 캡처를 붙여서 “이런 느낌으로”라고 해도 돼요.</p>
     </div>`) + '<div class="rv-msg rv-ai rv-typing" id="rv-typing" style="display:none"><span></span><span></span><span></span><b class="rv-typing-txt"></b></div>';
