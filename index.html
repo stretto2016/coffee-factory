@@ -4493,7 +4493,7 @@ a.manual-page:hover { transform: translateY(-3px); }
 
         <div class="sf-bottom">
             <div class="sf-legal">
-                <span>© 2025 stretto coffee factory · <span class="keep-case">All Rights Reserved</span></span>
+                <span>© 2016–<span class="sf-year">2026</span> stretto coffee factory · <span class="keep-case">All Rights Reserved</span></span>
                 <span>경기도 파주시 문산읍 사목로 69, 3동</span>
                 <span>사업자등록번호 762-53-00875</span>
                 <span>대표번호 <a href="tel:01095480053" class="sf-tel">010-9548-0053</a> (평일 09:00 – 17:00 / 주말 · 공휴일 휴무)</span>
@@ -6311,5 +6311,6 @@ if (/(^|[?&])review(=|&|$)/.test(location.search) && !/(^|\.)stretto\.co\.kr$/i.
     });
 })();
 </script>
+<script>document.querySelectorAll('.sf-year').forEach(function(el){el.textContent=new Date().getFullYear();});</script>
 </body>
 </html>
