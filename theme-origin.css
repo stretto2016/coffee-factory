@@ -1428,3 +1428,4 @@ html #faq .faq-answer ul.faq-list:not(.faq-signs) > li::before { content: ""; po
 html #faq .faq-answer .faq-signs.faq-signs--down { margin-top: 22px; margin-bottom: 0; }
 html #faq .faq-answer .faq-signs.faq-signs--down > li { padding-bottom: 0; }
 html #faq .faq-answer .faq-signs.faq-signs--down + .faq-sub { margin-top: 6px; }
+html #faq .faq-answer .faq-signs.faq-signs--divided { border-top: 1px solid var(--hairline); margin-top: 24px; padding-top: 18px; } /* 12/9 회장님: "호퍼 관리"는 다른 내용이라 위에 선 하나 */
