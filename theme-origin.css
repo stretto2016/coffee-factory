@@ -913,6 +913,7 @@ html .faq-answer .faq-signs { list-style: none; padding-left: 0; }
 html .faq-answer .faq-signs li { padding: 6px 0; }
 html .faq-answer .faq-signs strong { display: block; font-weight: 600; color: var(--og-text); }
 html .faq-answer .faq-signs span { display: block; }
+html .faq-answer .faq-signs strong span { display: inline; } /* 12/9 회장님: 굵은 줄 안의 빨간 글자("단맛")가 따로 줄을 차지해 세 줄로 나뉘던 것을 한 줄로 */
 /* 대표 자격: 묶음 없이 한 줄씩 나열 (11/21 아내분 요청) */
 html .greeting-career--list { gap: 4px; }
 html .greeting-career--list span { display: block; font-size: 12.5px; line-height: 1.6; color: var(--og-muted); text-align: left; }
