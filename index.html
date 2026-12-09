@@ -4230,7 +4230,6 @@ a.manual-page:hover { transform: translateY(-3px); }
                 var q = document.createElement('span'); q.className = 'faq-q';
                 while (sum.firstChild) q.appendChild(sum.firstChild);
                 var pv = document.createElement('span'); pv.className = 'faq-preview';
-                // 12/8 회장님: 접혀 있을 때도 답의 빨간 글씨는 미리보기 줄에서 빨간색으로 보이게
                 var segs = [];
                 (function walk(n, red) {
                     n.childNodes.forEach(function (ch) {
@@ -4248,8 +4247,8 @@ a.manual-page:hover { transform: translateY(-3px); }
                         else { started = true; nl = 0; sp = false; t += ch; }
                     }
                     if (!t) return;
-                    if (sg.r) { var rs = document.createElement('span'); rs.style.color = '#E03C31'; rs.textContent = t; pv.appendChild(rs); }
-                    else pv.appendChild(document.createTextNode(t));
+                    // 12/9 회장님: 접혀 있을 때는 빨간 글씨도 빨갛지 않게, 모두 원래 회색으로 (펼친 답의 빨간 글씨는 그대로)
+                    pv.appendChild(document.createTextNode(t));
                 });
                 while (pv.lastChild) { var lc = pv.lastChild, lt = lc.textContent.replace(/\s+$/, ''); if (lt) { lc.textContent = lt; break; } pv.removeChild(lc); }
                 sum.appendChild(q); sum.appendChild(pv);
