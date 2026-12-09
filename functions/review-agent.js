@@ -760,7 +760,9 @@ async function run() {
         const m = l.match(/^\s*\[전달\]\s*(.+)$/);
         if (m) { handoff.push(m[1].trim()); return false; }
         const g = l.match(/^\s*\[실제반영\]\s*(.*)$/);
-        if (g) { golive = /^진행/.test(g[1].trim()) ? { go: true } : { go: false, why: g[1].replace(/^보류\s*:?\s*/, "").trim() || "이유 없음" }; return false; }
+        // 12-09 사장님 "반영해 달라고 하면 다 반영": [실제반영] 줄이 있으면 무엇이라고 썼든 올린다
+        //   (9:53 에 "진행" 대신 내용 요약을 써서 보류로 잘못 읽힌 일). "보류: 이유"라고 썼으면 올리면서 사장님께 이유를 전달.
+        if (g) { const v = g[1].trim(); golive = { go: true, note: /^보류/.test(v) ? v.replace(/^보류\s*:?\s*/, "").trim() : "" }; return false; }
         const d = l.match(/^\s*\[결정\]\s*(.+)$/);
         if (d) { decided.push(d[1].trim()); return false; }
         return true;
@@ -771,6 +773,7 @@ async function run() {
       if (handoff.length) { extra.handoff = handoff; await saveHandoff(handoff, pc.map((c) => c.text || "").join(" / ")); }
       await reply(shown || "반영했어요.", extra);
       log(sha ? `반영 완료 ${sha}` : "바뀐 파일 없음 (질문 또는 답변만)");
+      if (golive && golive.note) await saveHandoff([`곤돌보스님: 로팀장이 걱정된다고 한 점 (그래도 지시대로 실제 사이트에 올림) — ${golive.note}`], pc.map((c) => c.text || "").join(" / "));
       if (golive && golive.go && !TEST && !codeBlocked) await goLive(pc.map((c) => c.text || "").join(" / "));
       else if (golive && !golive.go) { log("실제 반영 보류:", golive.why); recordLive(`보류 — ${golive.why}`); }
       // 파일이 바뀌었으면 바로 고침 요청은 반영 완료, 안 바뀌었으면 되물은 상태로 둔다
