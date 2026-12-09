@@ -2787,13 +2787,49 @@ a.manual-page:hover { transform: translateY(-3px); }
             </div>
 
             <!-- 12/9 회장님: 맨 아래 Cases 칸 - 블로그 머신 케어 사례 (글씨 정가운데) -->
+            <style>
+                .care-blog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 16px; max-width: 1080px; margin: 18px auto 36px; text-align: center; }
+                .care-blog-grid[hidden] { display: none; }
+                .care-blog-card { display: block; color: var(--og-text, #222); text-decoration: none; }
+                .care-blog-card .cbg-photo { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #ECECEC; border-radius: 6px; }
+                .care-blog-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s ease; }
+                .care-blog-card:hover img { transform: scale(1.03); }
+                .care-blog-card .cbg-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 12px 4px 0; font-size: 15px; line-height: 1.5; text-align: center; word-break: keep-all; }
+                @media (max-width: 760px) { .care-blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 10px; } .care-blog-card .cbg-title { font-size: 14px; } }
+            </style>
             <div class="care-blog" style="text-align: center; margin-top: 56px;">
                 <span class="section-subtitle" style="display: block; text-align: center; margin: 0 0 10px;">Cases</span>
+                <!-- 12/9 회장님: 인스타그램처럼 블로그 머신 케어 사례(stretto ENGINEER) 최근 글 6개를 사진 + 제목으로. /api/blog 가 블로그 공개 RSS 에서 가져온다. 못 불러오면 칸을 숨기고 아래 문장만 남긴다 -->
+                <div class="care-blog-grid" id="care-blog-grid" hidden></div>
                 <a href="https://blog.naver.com/PostList.naver?blogId=coffee_stretto&amp;categoryNo=25" target="_blank" rel="noopener" style="font-size: 15px; color: var(--og-text, #222); text-decoration: none;">스트레토 블로그에서 머신 케어 사례를 확인하실 수 있습니다. <span style="color: #AAD5DB;">↗</span></a>
             </div>
 
         </div>
     </section>
+    <script>
+    /* 12/9 회장님: 머신 케어 맨 아래 Cases — 블로그 'stretto ENGINEER' 최근 글을 사진 + 제목으로 (인스타그램 바둑판처럼) */
+    (function () {
+        var grid = document.getElementById('care-blog-grid');
+        if (!grid || !window.fetch) return;
+        var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+        var started = false;
+        function load() {
+            if (started) return; started = true;
+            fetch('/api/blog?category=' + encodeURIComponent('stretto ENGINEER') + '&limit=6').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+                if (!j || !j.posts || !j.posts.length) return;
+                grid.innerHTML = j.posts.map(function (p) {
+                    var img = p.img ? '<img src="/api/blog?img=' + encodeURIComponent(p.img) + '" alt="' + esc(p.title) + '" loading="lazy">' : '';
+                    return '<a class="care-blog-card" href="' + esc(p.url) + '" target="_blank" rel="noopener"><span class="cbg-photo">' + img + '</span><span class="cbg-title">' + esc(p.title) + '</span></a>';
+                }).join('');
+                grid.hidden = false;
+            }).catch(function () {});
+        }
+        if (document.body.dataset.route === 'care') load();
+        new MutationObserver(function () { if (document.body.dataset.route === 'care') load(); })
+            .observe(document.body, { attributes: true, attributeFilter: ['data-route'] });
+        window.addEventListener('load', function () { setTimeout(load, 2000); });
+    })();
+    </script>
 
     <style>
         .consulting-grid {
