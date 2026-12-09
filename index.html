@@ -4421,6 +4421,11 @@ a.manual-page:hover { transform: translateY(-3px); }
         var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
         var data = (window.STRETTO_REVIEWS || []).slice();
         var todo = !data.length;
+        // 12/9 회장님: 리뷰 글이 긴 순서대로 맨 위부터 (띄어쓰기 · 줄바꿈 빼고 글자 수로 셈, 같은 길이는 원래 최신순 그대로)
+        var tlen = function (r) { return Array.from(String(r.text || '').replace(/\s+/g, '')).length; };
+        data = data.map(function (r, k) { return { r: r, k: k, n: tlen(r) }; })
+            .sort(function (a, b) { return b.n - a.n || a.k - b.k; })
+            .map(function (o) { return o.r; });
         if (todo) for (var i = 0; i < 18; i++) data.push({ stars: 5, text: '리뷰 준비 중', product: '원두 이름', who: '작성자 · 날짜' });
         // 아이디는 앞 2글자만 보이고 뒤는 빈 동그라미 두 개(○○)로: puli*** → pu○○ (11/23 아내분 요청)
         function maskWho(w) { w = String(w || ''); var i = w.indexOf(' · '); var id = i < 0 ? w : w.slice(0, i), rest = i < 0 ? '' : w.slice(i);
