@@ -4130,6 +4130,56 @@ a.manual-page:hover { transform: translateY(-3px); }
                 </details>
             </div>
 
+            <!-- 12/9 회장님: FAQ 맨 아래에도 머신 케어 Cases 칸처럼 스트레토 블로그 글을 사진 + 제목으로 (한 번에 4개, 휴대폰 2개, 좌우 화살표) -->
+            <div class="care-blog faq-blog" style="text-align: left; margin-top: 56px;">
+                <span class="section-subtitle" style="display: block; text-align: left; margin: 0 0 10px;">Blog</span>
+                <a href="https://blog.naver.com/coffee_stretto" target="_blank" rel="noopener" style="font-size: 15px; color: var(--og-text, #222); text-decoration: none;">스트레토 블로그에서 더 많은 커피 이야기를 확인하실 수 있습니다. <span style="color: #AAD5DB;">↗</span></a>
+                <div class="care-blog-slider" id="faq-blog-slider" hidden>
+                    <div class="care-blog-grid" id="faq-blog-grid"></div>
+                    <button type="button" class="cbg-arrow prev" aria-label="이전 글" disabled><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg></button>
+                    <button type="button" class="cbg-arrow next" aria-label="다음 글"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 5 5-5 5"/></svg></button>
+                </div>
+            </div>
+            <script>
+            /* 12/9 회장님: FAQ 맨 아래 블로그 — 머신 케어 Cases 와 같은 모양, 블로그 전체 최근 글 */
+            (function () {
+                var grid = document.getElementById('faq-blog-grid');
+                var slider = document.getElementById('faq-blog-slider');
+                if (!grid || !slider || !window.fetch) return;
+                var prev = slider.querySelector('.cbg-arrow.prev'), next = slider.querySelector('.cbg-arrow.next');
+                function sync() {
+                    var ph = grid.querySelector('.cbg-photo');
+                    if (ph && ph.offsetHeight) prev.style.top = next.style.top = (ph.offsetHeight / 2) + 'px';
+                    prev.disabled = grid.scrollLeft <= 2;
+                    next.disabled = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 2;
+                }
+                function step(dir) { grid.scrollBy({ left: dir * (grid.clientWidth + 14), behavior: 'smooth' }); }
+                prev.addEventListener('click', function () { step(-1); });
+                next.addEventListener('click', function () { step(1); });
+                grid.addEventListener('scroll', sync, { passive: true });
+                window.addEventListener('resize', sync);
+                var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+                var started = false;
+                function load() {
+                    if (started) return; started = true;
+                    fetch('/api/blog?limit=20').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+                        if (!j || !j.posts || !j.posts.length) return;
+                        grid.innerHTML = j.posts.map(function (p) {
+                            var img = p.img ? '<img src="/api/blog?img=' + encodeURIComponent(p.img) + '" alt="' + esc(p.title) + '" loading="lazy">' : '';
+                            return '<a class="care-blog-card" href="' + esc(p.url) + '" target="_blank" rel="noopener"><span class="cbg-photo">' + img + '</span><span class="cbg-title">' + esc(p.title) + '</span></a>';
+                        }).join('');
+                        slider.hidden = false;
+                        sync();
+                        Array.prototype.forEach.call(grid.querySelectorAll('img'), function (im) { im.addEventListener('load', sync); });
+                    }).catch(function () {});
+                }
+                if (document.body.dataset.route === 'faq') load();
+                new MutationObserver(function () { if (document.body.dataset.route === 'faq') { load(); setTimeout(sync, 60); } })
+                    .observe(document.body, { attributes: true, attributeFilter: ['data-route'] });
+                window.addEventListener('load', function () { setTimeout(load, 2500); });
+            })();
+            </script>
+
         </div>
         <script>
         (function () {
