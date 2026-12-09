@@ -21,12 +21,6 @@ window.STRETTO_REVIEWS = [
  },
  {
   "stars": 5,
-  "text": "향이 너무 좋아요~",
-  "product": "상큼하고 화사한 gusto blend 핸드드립커피, 500g, 1개",
-  "who": "tpak**** · 2026.09.17"
- },
- {
-  "stars": 5,
   "text": "나도 먹지만 지인들한테 선물도 자주하는데 반응이 좋아요",
   "product": "스모키하고 묵직한 alto blend 핸드드립커피, 500g, 1개",
   "who": "occu**** · 2026.09.17"
