@@ -1419,3 +1419,12 @@ html #faq .faq-item summary .faq-go { display: inline-block; width: 7px; height:
 
 /* 12/8 회장님: 답 아래 "~보기 ↗" 링크는 12 크기, 답과 두 줄(답 글씨 기준) 띄움 — 컴퓨터·휴대폰 공통 */
 html #faq .faq-answer .faq-more { display: inline-block; font-size: 12px; line-height: 1.8; margin-top: 47px; }
+
+/* 12/9 회장님: 답 안 목록 앞 동그란 점을 옆 글씨 한 줄 높이의 정가운데에 (자주 묻는 질문 점 목록 전체, 컴퓨터·휴대폰 공통) */
+html #faq .faq-answer ul.faq-list:not(.faq-signs) { list-style: none; }
+html #faq .faq-answer ul.faq-list:not(.faq-signs) > li { position: relative; }
+html #faq .faq-answer ul.faq-list:not(.faq-signs) > li::before { content: ""; position: absolute; left: -13px; top: calc(0.85em - 2px); top: calc((1lh - 4px) / 2); width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+/* 12/9 회장님: "가스가 너무 빠졌을 때" 빨간 소제목이 위 목록에 붙어 보여서, 위를 더 띄우고 아래 "문제 현상"과 붙여 한 묶음으로 */
+html #faq .faq-answer .faq-signs.faq-signs--down { margin-top: 22px; margin-bottom: 0; }
+html #faq .faq-answer .faq-signs.faq-signs--down > li { padding-bottom: 0; }
+html #faq .faq-answer .faq-signs.faq-signs--down + .faq-sub { margin-top: 6px; }
