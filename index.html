@@ -6171,6 +6171,7 @@ a.manual-page:hover { transform: translateY(-3px); }
 (function () {
     const VIDEO_ID = '3I9XxKZX6fo';
     const CUT = 0.6;
+    const SPEED = 1.25;
     const box = document.getElementById('brandFilmBox');
     const frame = document.getElementById('brandFilmVideo');
     if (!box || !frame || !('IntersectionObserver' in window)) return;
@@ -6187,9 +6188,11 @@ a.manual-page:hover { transform: translateY(-3px); }
         (function hook() {
             if (!(window.YT && YT.Player)) { setTimeout(hook, 300); return; }
             player = new YT.Player('brandFilmVideo', { events: {
-                onReady: e => { e.target.mute(); e.target.playVideo(); },
+                // 12/09 회장님: 영상이 느려 보여서 1.25배속으로 재생
+                onReady: e => { e.target.mute(); e.target.setPlaybackRate(SPEED); e.target.playVideo(); },
                 onStateChange: e => {
                     // 재생 첫 몇 초는 유튜브가 왼쪽 위에 채널 이름·제목을 띄우므로, 그게 사라진 뒤에 영상을 보여 준다 (11/23 아내분 요청)
+                    if (e.data === YT.PlayerState.PLAYING && e.target.getPlaybackRate() !== SPEED) e.target.setPlaybackRate(SPEED);
                     if (e.data === YT.PlayerState.PLAYING && !shown) { shown = true; setTimeout(() => box.classList.add('video-on'), 4000); }
                     if (e.data === YT.PlayerState.ENDED) { e.target.seekTo(0); e.target.playVideo(); }
                 }
