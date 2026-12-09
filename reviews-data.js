@@ -75,12 +75,6 @@ window.STRETTO_REVIEWS = [
  },
  {
   "stars": 5,
-  "text": "매번 잘먹고있습니다~",
-  "product": "[당일로스팅 납품] 스모키하고 묵직한 alto blend 홀빈, 1kg, 1개",
-  "who": "jk81*** · 2026.07.27"
- },
- {
-  "stars": 5,
   "text": "잘 먹고꙼̈ 있습니다 감사합니다",
   "product": "[당일로스팅 납품] 스모키하고 묵직한 alto blend 홀빈, 1kg, 1개",
   "who": "zooz**** · 2026.07.20"
