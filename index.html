@@ -1745,6 +1745,8 @@ html #hero .btn-primary { padding-top: 13.5px !important; padding-bottom: 10.5px
     .history-list { --yc: 0.72rem; }
     /* 12/9 회장님: 파주 연혁 여러 줄은 휴대폰에서 줄마다 앞에 동그란 점 (글씨 한 줄 높이 정가운데, PC는 그대로) */
     .history-desc--lines br { display: none; }
+    /* 12/9 회장님이 PC 줄 앞에 넣은 "- "는 휴대폰에서 점과 겹치지 않게 숨김 */
+    .history-desc--lines .history-dash { display: none; }
     .history-desc--lines .history-line { display: block; position: relative; padding-left: 11px; }
     .history-desc--lines .history-line + .history-line { margin-top: 2px; }
     .history-desc--lines .history-line::before { content: ""; position: absolute; left: 0; top: calc(0.8em - 2px); top: calc((1lh - 4px) / 2); width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
@@ -2321,10 +2323,10 @@ a.manual-page:hover { transform: translateY(-3px); }
                             <span class="year">2023.09 - Present</span>
                             <div class="history-title">stretto coffee factory (<span class="keep-case">Paju</span>)</div>
                             <div class="history-desc history-desc--lines">
-                                <span class="history-line">식품제조·가공업 인허가 기반의 전문 로스팅 공장 설립 및 운영 (경기 파주)</span><br>
-                                <span class="history-line">카페·기업 대상 원두 <span class="keep-case">B2B</span> 납품 및 <span class="keep-case">OEM·ODM</span> 생산, <span class="keep-case">B2C</span> 스페셜티 원두 판매</span><br>
-                                <span class="history-line">카페 창업 컨설팅, 커피머신 점검 등 통합 커피 솔루션 제공</span><br>
-                                <span class="history-line">국가대표 선발전(<span class="keep-case">Roasting Championship</span>) 심사위원 위촉 및 활동</span>
+                                <span class="history-line">식품제조·가공업 인허가 기반의 전문 로스팅 공장 운영 (경기 파주)</span><br>
+                                <span class="history-line"><span class="history-dash">- </span>카페·기업 대상 원두 <span class="keep-case">B2B</span> 납품 및 <span class="keep-case">OEM·ODM</span> 생산, <span class="keep-case">B2C</span> 스페셜티 원두 판매</span><br>
+                                <span class="history-line"><span class="history-dash">- </span>카페 창업 컨설팅, 커피머신 점검 등 통합 커피 솔루션 제공</span><br>
+                                <span class="history-line"><span class="history-dash">- </span>국가대표 선발전(<span class="keep-case">Roasting Championship</span>) 심사위원 위촉 및 활동</span>
                             </div>
                         </div>
                     </div>
