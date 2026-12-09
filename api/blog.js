@@ -27,7 +27,7 @@ export default async function handler(req, res) {
     if (req.query.img) return await proxyImage(String(req.query.img), res);
 
     const category = String(req.query.category || '').trim();
-    const limit = Math.min(parseInt(req.query.limit, 10) || 6, 20);
+    const limit = Math.min(parseInt(req.query.limit, 10) || 6, 50);
     const r = await fetch(RSS);
     if (!r.ok) throw new Error('rss ' + r.status);
     const xml = await r.text();

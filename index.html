@@ -4141,7 +4141,7 @@ a.manual-page:hover { transform: translateY(-3px); }
                 </div>
             </div>
             <script>
-            /* 12/9 회장님: FAQ 맨 아래 블로그 — 머신 케어 Cases 와 같은 모양, 블로그 전체 최근 글 */
+            /* 12/9 회장님: FAQ 맨 아래 블로그 — 머신 케어 Cases 와 같은 모양, 블로그 stretto GUIDE 글만 (수리 글 빼고) */
             (function () {
                 var grid = document.getElementById('faq-blog-grid');
                 var slider = document.getElementById('faq-blog-slider');
@@ -4162,7 +4162,7 @@ a.manual-page:hover { transform: translateY(-3px); }
                 var started = false;
                 function load() {
                     if (started) return; started = true;
-                    fetch('/api/blog?limit=20').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+                    fetch('/api/blog?category=' + encodeURIComponent('stretto GUIDE') + '&limit=50').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
                         if (!j || !j.posts || !j.posts.length) return;
                         grid.innerHTML = j.posts.map(function (p) {
                             var img = p.img ? '<img src="/api/blog?img=' + encodeURIComponent(p.img) + '" alt="' + esc(p.title) + '" loading="lazy">' : '';
