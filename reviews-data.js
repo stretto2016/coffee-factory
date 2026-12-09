@@ -75,12 +75,6 @@ window.STRETTO_REVIEWS = [
  },
  {
   "stars": 5,
-  "text": "잘 먹고꙼̈ 있습니다 감사합니다",
-  "product": "[당일로스팅 납품] 스모키하고 묵직한 alto blend 홀빈, 1kg, 1개",
-  "who": "zooz**** · 2026.07.20"
- },
- {
-  "stars": 5,
   "text": "어제 볶은 콩을 바로 보내주셨네요~~~감사하  잘  마실께요&hellip;항상 애용하는 스트레토 입니다.^^❤️",
   "product": "[당일로스팅 납품] 상큼하고 화사한 gusto blend 홀빈, 1kg, 1개",
   "who": "naye****** · 2026.07.02"
