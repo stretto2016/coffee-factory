@@ -1743,13 +1743,6 @@ html #hero .btn-primary { padding-top: 13.5px !important; padding-bottom: 10.5px
     #hero .btn-primary { padding-top: 14.5px; padding-bottom: 11.5px; }
     /* 연혁 원: 모바일 연도 글자(0.9rem)의 줄 가운데 */
     .history-list { --yc: 0.72rem; }
-    /* 12/9 회장님: 파주 연혁 여러 줄은 휴대폰에서 줄마다 앞에 동그란 점 (글씨 한 줄 높이 정가운데, PC는 그대로) */
-    .history-desc--lines br { display: none; }
-    /* 12/9 회장님이 PC 줄 앞에 넣은 "- "는 휴대폰에서 점과 겹치지 않게 숨김 */
-    .history-desc--lines .history-dash { display: none; }
-    .history-desc--lines .history-line { display: block; position: relative; padding-left: 11px; }
-    .history-desc--lines .history-line + .history-line { margin-top: 2px; }
-    .history-desc--lines .history-line::before { content: ""; position: absolute; left: 0; top: calc(0.8em - 2px); top: calc((1lh - 4px) / 2); width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
 
     /* 모바일은 전부 왼쪽 기준선에 맞춘다.
        아래 네 곳만 아이콘 또는 제목이 가운데로 남아 있어 줄이 어긋나 보였다 */
