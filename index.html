@@ -2034,7 +2034,7 @@ a.manual-page:hover { transform: translateY(-3px); }
     <!-- Origin 풍 테마 (미리보기 검토 중). 아래 한 줄을 지우면 예전 모습으로, theme-lacabra.css 로 바꾸면 La Cabra 시안으로 -->
     <link rel="stylesheet" href="finder-game.css?v=17">
     <link rel="stylesheet" href="cafe-game.css?v=5">
-    <link rel="stylesheet" href="theme-origin.css?v=20261209e"><!-- 테마를 고치면 v= 뒤를 바꿔 옛 파일 캐시를 막는다 -->
+    <link rel="stylesheet" href="theme-origin.css?v=20261209f"><!-- 테마를 고치면 v= 뒤를 바꿔 옛 파일 캐시를 막는다 -->
     <!-- 미리보기 화면에 Vercel 도구(INP Issue 같은 알림 상자)가 뜨지 않게 숨김 — 실제 사이트에는 원래 없는 것 (11/21 아내분 요청) -->
     <style>vercel-live-feedback, #vercel-live-feedback, [data-vercel-toolbar], vercel-toolbar { display: none !important; }</style>
 </head>
@@ -4406,21 +4406,18 @@ a.manual-page:hover { transform: translateY(-3px); }
                 <h2 class="brv-title">원두 리뷰</h2>
                 <a href="https://smartstore.naver.com/stretto_coffeefactory/" target="_blank" rel="noopener" class="home-btn">네이버 스토어 방문 ↗</a>
             </div>
-            <!-- 리뷰는 reviews-data.js 의 목록에서 9개씩(휴대폰 4개씩) 한 장으로 나눠 그린다. 옆으로 끌거나 화살표로 넘긴다 -->
+            <!-- 리뷰는 reviews-data.js 의 목록 전부를 한 페이지에 아래로 이어서 그린다 (컴퓨터 한 줄 5개 · 휴대폰 1개, 12/9 회장님: 넘기는 장 · 화살표 없앰) -->
             <div class="brv-stage">
-                <button type="button" class="brv-arrow brv-arrow--prev" id="brv-prev" aria-label="이전 리뷰">‹</button>
-                <div class="brv-pager" id="brv-pager" aria-label="원두 리뷰"></div>
-                <button type="button" class="brv-arrow brv-arrow--next" id="brv-next" aria-label="다음 리뷰">›</button>
+                <div class="brv-pager brv-pager--all" id="brv-pager" aria-label="원두 리뷰"></div>
             </div>
             </div>
         </div>
     </section>
     <script src="reviews-data.js?v=6"></script>
     <script>
-    /* 원두 리뷰: 여러 장으로 나눠 옆으로 넘기기 (손가락으로 밀기 · 마우스로 끌기 · 화살표) */
+    /* 원두 리뷰: 전부 한 페이지에 아래로 이어서 보여 주기 */
     (function () {
         var pager = document.getElementById('brv-pager'); if (!pager) return;
-        var prev = document.getElementById('brv-prev'), next = document.getElementById('brv-next');
         var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
         var data = (window.STRETTO_REVIEWS || []).slice();
         var todo = !data.length;
@@ -4433,33 +4430,8 @@ a.manual-page:hover { transform: translateY(-3px); }
             return '<article class="brv-card' + (todo ? ' brv-card--todo' : '') + '"><div class="brv-stars" aria-label="별점 ' + n + '점">' + '★★★★★'.slice(0, n) + '<span class="brv-star-off">' + '★★★★★'.slice(0, 5 - n) + '</span></div>'
                 + '<p class="brv-text">' + esc(r.text) + '</p><div class="brv-meta"><span class="brv-product">' + esc(r.product) + '</span><span class="brv-who">' + esc(maskWho(r.who)) + '</span></div></article>';
         }
-        var perPage = 0;
-        function render() {
-            var pp = window.innerWidth <= 900 ? 4 : 15;
-            if (pp === perPage) return; perPage = pp;
-            var html = '';
-            for (var i = 0; i < data.length; i += pp) html += '<div class="brv-page">' + data.slice(i, i + pp).map(card).join('') + '</div>';
-            pager.innerHTML = html; pager.scrollLeft = 0; update();
-        }
-        function pages() { return pager.children.length || 1; }
-        function cur() { return Math.round(pager.scrollLeft / (pager.clientWidth || 1)); }
-        function go(i) { i = Math.max(0, Math.min(pages() - 1, i)); pager.scrollTo({ left: i * pager.clientWidth, behavior: 'smooth' }); }
-        function update() { var c = cur(); prev.disabled = c <= 0; next.disabled = c >= pages() - 1; }
-        prev.addEventListener('click', function () { go(cur() - 1); });
-        next.addEventListener('click', function () { go(cur() + 1); });
-        pager.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
-        // 마우스로 끌어서 넘기기 (손가락 밀기는 브라우저가 알아서 한다)
-        var down = false, sx = 0, sl = 0, moved = false;
-        pager.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = pager.scrollLeft; pager.classList.add('is-drag'); });
-        window.addEventListener('pointermove', function (e) { if (!down) return; var dx = e.clientX - sx; if (Math.abs(dx) > 3) moved = true; pager.scrollLeft = sl - dx; });
-        window.addEventListener('pointerup', function (e) {
-            if (!down) return; down = false; pager.classList.remove('is-drag');
-            var dx = e.clientX - sx, start = Math.round(sl / (pager.clientWidth || 1));
-            go(Math.abs(dx) > pager.clientWidth * 0.12 ? start + (dx < 0 ? 1 : -1) : start);
-        });
-        pager.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
-        window.addEventListener('resize', render);
-        render();
+        // 12/9 회장님: 넘기는 장 없이 전부 한 페이지에 (줄 수는 화면 폭에 따라 CSS가 나눈다: 컴퓨터 5개 · 휴대폰 1개)
+        pager.innerHTML = '<div class="brv-page">' + data.map(card).join('') + '</div>';
     })();
     </script>
     <!-- ===================== [푸터 · 문의하기] =====================

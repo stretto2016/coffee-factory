@@ -815,6 +815,9 @@ html .brv-arrow--next { right: -60px; }
 html .brv-arrow:disabled { opacity: .25; cursor: default; }
 @media (max-width: 1240px) { html .brv-arrow--prev { left: -8px; } html .brv-arrow--next { right: -8px; } }
 @media (max-width: 900px) { html .brv-page { grid-template-columns: minmax(0, 1fr); } }
+/* 원두 리뷰: 넘기는 장 없이 전부 한 페이지에 아래로 이어서 (12/9 회장님) */
+html .brv-pager--all { display: block; overflow: visible; cursor: auto; user-select: auto; scroll-snap-type: none; }
+html .brv-pager--all .brv-page { width: 100%; }
 
 /* 컨설팅 머리말: '실전형 카페 컨설팅'은 다른 큰 제목과 같은 크기 · 굵기 */
 html .cs-head-title { display: inline-block; font-size: 20px; font-weight: 700; line-height: 1.35; letter-spacing: normal; color: var(--og-text); margin-bottom: 6px; }
