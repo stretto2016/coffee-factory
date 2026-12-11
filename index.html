@@ -4442,7 +4442,7 @@ a.manual-page:hover { transform: translateY(-3px); }
         function card(r) {
             var n = Math.max(0, Math.min(5, Math.round(r.stars || 5)));
             return '<article class="brv-card' + (todo ? ' brv-card--todo' : '') + '"><div class="brv-stars" aria-label="별점 ' + n + '점">' + '★★★★★'.slice(0, n) + '<span class="brv-star-off">' + '★★★★★'.slice(0, 5 - n) + '</span></div>'
-                + '<p class="brv-text">' + esc(r.text) + '</p><div class="brv-meta"><span class="brv-product">' + esc(r.product) + '</span><span class="brv-who">' + esc(maskWho(r.who)) + '</span></div></article>';
+                + '<p class="brv-text">' + esc(r.text) + '</p><div class="brv-meta"><span class="brv-product">' + esc(r.product).replace(/\b(shb|aa)\b/gi, function (w) { return '<span class="keep-case">' + w.toUpperCase() + '</span>'; }) + '</span><span class="brv-who">' + esc(maskWho(r.who)) + '</span></div></article>';
         }
         // 12/9 회장님: 넘기는 장 없이 전부 한 페이지에 (줄 수는 화면 폭에 따라 CSS가 나눈다: 컴퓨터 5개 · 휴대폰 1개)
         pager.innerHTML = '<div class="brv-page">' + data.map(card).join('') + '</div>';
