@@ -13,6 +13,7 @@
     --og-brand: #AAD5DB;     /* 스트레토 민트 — 주요 버튼 · 강조에만 */
     --og-brand-ink: #08191c; /* 민트 위 글씨 */
     --og-brand-hover: #93c8d1;
+    --og-btn: #D5EAED;       /* 민트 바탕 버튼: 클리어워터를 흰색과 반반 섞은 연한 민트 (12/11 회장님 — 모든 민트 바탕 버튼) */
     --og-text: #000000;
     --og-muted: #818080;
     --og-panel: #F6F6F6;
@@ -65,9 +66,9 @@ html .nav-links a:hover, html .nav-links a.is-active { color: var(--og-text); te
 /* 오른쪽 끝 검정 알약 버튼 */
 html .nav-links a[href="partner.html"] {
     margin-left: auto; padding: 12px 20px; border-radius: 40px;
-    background: var(--og-brand); color: var(--og-brand-ink) !important; font-size: 13.7px; font-weight: 600 !important;
+    background: var(--og-btn); color: var(--og-brand-ink) !important; font-size: 13.7px; font-weight: 600 !important;
 }
-html .nav-links a[href="partner.html"]:hover { text-decoration: none; background: var(--og-brand-hover); }
+html .nav-links a[href="partner.html"]:hover { text-decoration: none; background: var(--og-brand); }
 html .hamburger span { background: var(--og-text); }
 /* ---------- 메뉴 5묶음 (COFFEE · PARTNERSHIP · CONSULTING · CONTACT · ABOUT STRETTO) ----------
    제목을 누르면 아래 항목 상자가 펼쳐진다. 상자 안 글자의 왼쪽 시작선 = 제목 글자 시작선 */
@@ -189,13 +190,16 @@ html .btn-primary, html .home-btn, html .home-finder-go, html .btn-repair-action
     display: inline-flex !important; align-items: center; justify-content: center;
     padding: 12px 20px !important; min-height: 38px; box-sizing: border-box;
     border-radius: 40px !important; border: 0 !important;
-    background: var(--og-brand) !important; color: var(--og-brand-ink) !important;
+    background: var(--og-btn) !important; color: var(--og-brand-ink) !important;
     font-size: 13.7px !important; font-weight: 600 !important; letter-spacing: 0; text-transform: lowercase;
     transform: none !important;
 }
-html .btn-primary:hover, html .home-btn:hover, html .home-finder-go:hover, html .btn-repair-action:hover { background: var(--og-brand-hover) !important; }
+html .btn-primary:hover, html .home-btn:hover, html .home-finder-go:hover, html .btn-repair-action:hover, html .btn-step.btn-next:hover { background: var(--og-brand) !important; }
+/* 옛 원두 찾기 버튼도 같은 연한 민트 (12/11 회장님) */
+html .finder-next, html .finder-btn:not(.ghost) { background: var(--og-btn) !important; border-color: var(--og-btn) !important; }
+html .finder-next:hover, html .finder-btn:not(.ghost):hover { background: var(--og-brand) !important; border-color: var(--og-brand) !important; opacity: 1; }
 /* 원두 납품 '샘플 테이스팅 신청' 버튼: 클리어워터(#AAD5DB)를 흰색과 반반 섞은 연한 민트 (12/11 회장님) — 마우스 올리면 원래 민트 */
-html .home-btn.home-btn--light { background: #D5EAED !important; }
+html .home-btn.home-btn--light { background: var(--og-btn) !important; }
 html .home-btn.home-btn--light:hover { background: var(--og-brand) !important; }
 /* 히어로 버튼도 원래처럼 민트 */
 html .home-more {
@@ -203,7 +207,7 @@ html .home-more {
     padding: 9px 18px; font-size: 13.7px; font-weight: 500; color: var(--og-text);
 }
 html .home-more:hover { background: var(--og-ink); color: #ffffff; }
-html #shop a.btn-primary[style] { background: var(--og-brand) !important; color: var(--og-brand-ink) !important; border: 0 !important; }
+html #shop a.btn-primary[style] { background: var(--og-btn) !important; color: var(--og-brand-ink) !important; border: 0 !important; }
 
 /* ---------- 메인 히어로: 사진 위 가운데 흰 글씨 ---------- */
 html #hero { margin-top: calc(var(--og-top) + var(--og-nav)); min-height: 0; height: clamp(460px, 56vw, 760px); }
@@ -276,7 +280,7 @@ html #wholesale .section-header > div[style*="border"] { background: transparent
 /* 푸터는 index.html 의 .site-footer (Origin 구성, 연회색) 를 그대로 쓴다 */
 
 /* ---------- 1:1 상담 버튼 ---------- */
-html #stChatFab { background: var(--og-brand); color: var(--og-brand-ink); border-radius: 50%; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); }
+html #stChatFab { background: var(--og-btn); color: var(--og-brand-ink); border-radius: 50%; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); }
 
 /* ---------- 중간 화면 ---------- */
 @media (max-width: 1100px) and (min-width: 769px) {
@@ -310,8 +314,8 @@ html #stChatFab { background: var(--og-brand); color: var(--og-brand-ink); borde
 html .home-split.container { width: calc(100% - 2 * var(--og-pad)); max-width: calc(1440px - 2 * var(--og-pad)); margin: 0 auto; padding: 0; }
 
 /* 푸터 상담 버튼도 브랜드 민트 */
-html .sf-cta-btn { background: var(--og-brand); color: var(--og-brand-ink); font-weight: 600; }
-html .sf-cta:hover .sf-cta-btn { background: var(--og-brand-hover); }
+html .sf-cta-btn { background: var(--og-btn); color: var(--og-brand-ink); font-weight: 600; }
+html .sf-cta:hover .sf-cta-btn { background: var(--og-brand); }
 /* 푸터 카카오톡 상담: 바깥 테두리 상자 없이, 민트 "채팅 시작" 버튼만 (11/23 아내분 요청) */
 html .sf-cta { border: 0; border-radius: 0; padding: 0; }
 
