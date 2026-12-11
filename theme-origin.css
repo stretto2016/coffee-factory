@@ -194,8 +194,8 @@ html .btn-primary, html .home-btn, html .home-finder-go, html .btn-repair-action
     transform: none !important;
 }
 html .btn-primary:hover, html .home-btn:hover, html .home-finder-go:hover, html .btn-repair-action:hover { background: var(--og-brand-hover) !important; }
-/* 원두 납품 '샘플 테이스팅 신청' 버튼: 한 단계 연한 민트 (12/11 회장님) — 마우스 올리면 원래 민트 */
-html .home-btn.home-btn--light { background: #C4E2E6 !important; }
+/* 원두 납품 '샘플 테이스팅 신청' 버튼: 클리어워터(#AAD5DB)를 흰색과 반반 섞은 연한 민트 (12/11 회장님) — 마우스 올리면 원래 민트 */
+html .home-btn.home-btn--light { background: #D5EAED !important; }
 html .home-btn.home-btn--light:hover { background: var(--og-brand) !important; }
 /* 히어로 버튼도 원래처럼 민트 */
 html .home-more {
