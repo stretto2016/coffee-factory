@@ -424,34 +424,27 @@
 #fg .foot {justify-content: center; gap: 14px;}
 #fg .foot > span:empty {display: none;}
 #fg .lock-row {justify-content: center;}
-/* 게임 첫 화면 카드: 옅은 회색 판, 높이는 예전의 절반쯤, 오른쪽에 세로 직사각형 사진(드립 사진 비율 870:1189에 맞춤, 11/23 아내분 요청) */
-#fg .board:has(.entry) {min-height: 0;}
-#fg .entry {flex: none;}
-#fg .entry-card {background: var(--panel); color: var(--text); min-height: 210px; display: flex; align-items: center; gap: 24px; padding: 0 36px 0 0; transition: background .2s;}
-#fg .entry-card + .entry-card {border-left: 1px solid var(--line);}
-#fg .entry-card:hover {background: #EFEFEF;}
-#fg .entry-card .in {flex: 1; height: auto; padding: 28px 0 28px 36px; justify-content: center;}
-#fg .entry-card b {font-size: 26px; margin: 6px 0 4px;}
-#fg .entry-card small, #fg .entry-card .meta {color: var(--muted); opacity: 1;}
-#fg .entry-card small {color: #000; font-weight: 700;}  /* 회장님: For You · For Café 라벨은 진한 검정, start! 와 같은 굵기(700) · 크기는 그대로 */
-#fg .entry-card span {opacity: 1;}
-#fg .entry-card .meta {margin-top: 12px;}
-#fg .entry-card .go {position: static; align-self: flex-start; margin-top: 14px; border-bottom-color: var(--text);}
-#fg .entry-card .entry-pic {flex: 0 0 auto; width: 140px; height: 192px; border-radius: 0; overflow: hidden; background: #E6E6E6; display: flex; align-items: center; justify-content: center;}
-#fg .entry-card .entry-pic img {position: static; width: 100%; height: 100%; object-fit: cover; object-position: 45% 62%; opacity: 1; transform: none;}
-#fg .entry-card:hover .entry-pic img {transform: none; opacity: 1;}
-#fg .entry-card .entry-pic--todo em {font-style: normal; font-size: 12px; color: var(--muted);}
+/* 게임 첫 화면: 시안 1 "큰 사진 위 흰 글씨" (12/22 회장님 선택) — 두 칸 따로, 사진 가득 · 흰 글씨 · start! → */
+#fg .board:has(.entry) {min-height: 0; border: 0; overflow: visible;}
+#fg .board:has(.entry) .stage {padding: 0;}
+#fg .entry {flex: none; margin: 0; gap: 16px;}
+#fg .entry-card {position: relative; height: 360px; min-height: 0; padding: 0; overflow: hidden; color: #fff; background: #111; text-align: left; cursor: pointer;}
+#fg .entry-card img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .62; transition: transform .8s, opacity .3s;}
+#fg .entry-card:hover img {transform: scale(1.04); opacity: .5;}
+#fg .entry-card .in {position: absolute; left: 36px; right: 36px; bottom: 34px; top: auto; height: auto; padding: 0; display: flex; flex-direction: column; justify-content: flex-end;}
+#fg .entry-card small {font-size: 12px; font-weight: 700; letter-spacing: .12em; color: #fff; opacity: 1;}
+#fg .entry-card b {font-size: 26px; font-weight: 700; margin: 6px 0 4px;}
+#fg .entry-card .s {font-size: 15px; opacity: .92; line-height: 1.6;}
+#fg .entry-card .row {display: flex; justify-content: space-between; align-items: center; margin-top: 18px;}
+#fg .entry-card .m {font-size: 13px; opacity: .8;}
+#fg .entry-card .go {position: static; padding: 0; border: 0; font-size: 18px; font-weight: 700; line-height: 1.2; opacity: 1;}
+#fg .entry-card .go::after {content: ' \2192'; color: var(--mint);}
 @media (max-width: 760px) {
-  #fg .entry-card {min-height: 0; padding-right: 20px; gap: 14px;}
-  #fg .entry-card .in {padding: 22px 0 22px 22px;}
+  #fg .entry {grid-template-columns: 1fr; margin: 0;}
+  #fg .entry-card {height: 260px;}
+  #fg .entry-card .in {left: 22px; right: 22px; bottom: 22px; padding: 0;}
   #fg .entry-card b {font-size: 22px;}
-  #fg .entry-card .entry-pic {width: 96px; height: 131px;}
-  #fg .entry-card + .entry-card {border-left: 0; border-top: 1px solid var(--line);}
 }
-/* start! : 네모 칸 · 재생 표시 없이 글씨만, 조금 더 크게 (11/23 아내분 요청) */
-#fg .entry-card .go {margin-top: 16px; padding: 0; border: 0; font-size: 18px; font-weight: 700; letter-spacing: .04em; line-height: 1.2;}
-/* 회장님: start! 옆 블루(민트) 삼각형 세 개 ▶▶▶ — 개인 · 카페 두 칸 같이 */
-#fg .entry-card .go::after {content: '\25B6\FE0E\25B6\FE0E\25B6\FE0E'; margin-left: 8px; color: var(--mint); font-size: .7em; letter-spacing: .08em; vertical-align: .12em;}
 
 /* 로스팅 · 볶은 뒤 단계 칸을 눌러 고치기 (처음 하는 사람도 알 수 있게 말풍선 · 톡톡 튀기 · 덜/더 볶기) */
 :is(#fg, #cg) .ladder.pick > div {flex: 1; cursor: pointer;}
