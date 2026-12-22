@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>원두 찾기 첫 화면 시안 5개</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+@font-face { font-family: 'Ciutadella'; src: url('Ciutadella-Regular.otf') format('opentype'); }
+:root { --mint: #AAD5DB; --mint-soft: #D5EAED; --muted: #818080; --panel: #F6F6F6; --line: #E6E6E6; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #000; font-family: 'Ciutadella', 'Archivo', 'Noto Sans KR', -apple-system, "Apple SD Gothic Neo", sans-serif; line-height: 1.6; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 56px 32px 120px; }
+.page-head { margin-bottom: 56px; }
+.page-head small { font-size: 12px; color: var(--muted); font-weight: 500; }
+.page-head h1 { font-size: 20px; font-weight: 700; line-height: 1.35; margin: 6px 0 8px; }
+.page-head p { font-size: 15px; margin: 0; color: #333; }
+.opt { padding: 56px 0 72px; border-top: 1px solid var(--line); }
+.opt-name { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.opt-num { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--mint-soft); font-size: 14px; font-weight: 700; }
+.opt-name b { font-size: 17px; }
+.opt-desc { font-size: 14px; color: var(--muted); margin: 0 0 22px 42px; }
+/* 공통: 위 제목 칸(실제 화면과 같음) */
+.sec-head small { font-size: 12px; color: var(--muted); font-weight: 500; }
+.sec-head h2 { font-size: 20px; font-weight: 700; line-height: 1.35; margin: 4px 0 6px; }
+.sec-head p { font-size: 15px; margin: 0 0 28px; }
+button { font-family: inherit; cursor: pointer; border: 0; background: none; padding: 0; color: inherit; text-align: left; }
+.lab { font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+.arrow::after { content: ' \2197'; color: var(--mint); }
+
+/* 시안 1 — 큰 사진 위 흰 글씨 */
+.d1 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.d1 button { position: relative; height: 360px; overflow: hidden; color: #fff; background: #111; }
+.d1 img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .62; transition: transform .8s, opacity .3s; }
+.d1 button:hover img { transform: scale(1.04); opacity: .5; }
+.d1 .in { position: absolute; left: 36px; right: 36px; bottom: 34px; display: flex; flex-direction: column; }
+.d1 .t { font-size: 26px; font-weight: 700; margin: 6px 0 4px; }
+.d1 .s { font-size: 15px; opacity: .92; }
+.d1 .row { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; }
+.d1 .m { font-size: 13px; opacity: .8; }
+.d1 .go { font-size: 18px; font-weight: 700; }
+.d1 .go::after { content: ' \2192'; color: var(--mint); }
+
+/* 시안 2 — 사진 위 · 글 아래 (잡지 카드) */
+.d2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.d2 .pic { aspect-ratio: 16 / 9; overflow: hidden; background: var(--panel); }
+.d2 img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
+.d2 button:hover img { transform: scale(1.03); }
+.d2 .in { padding-top: 20px; display: flex; flex-direction: column; }
+.d2 .t { font-size: 20px; font-weight: 700; margin: 4px 0 4px; }
+.d2 .s { font-size: 15px; }
+.d2 .row { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
+.d2 .m { font-size: 13px; color: var(--muted); }
+.d2 .go { font-size: 15px; font-weight: 700; }
+
+/* 시안 3 — 가로 띠 두 줄 (목록형) */
+.d3 { display: flex; flex-direction: column; }
+.d3 button { display: grid; grid-template-columns: 96px 1fr auto; align-items: center; gap: 28px; padding: 22px 8px; border-bottom: 1px solid var(--line); transition: background .2s; }
+.d3 button:first-child { border-top: 1px solid var(--line); }
+.d3 button:hover { background: #FAFAFA; }
+.d3 .pic { width: 96px; height: 96px; border-radius: 50%; overflow: hidden; }
+.d3 img { width: 100%; height: 100%; object-fit: cover; }
+.d3 .in { display: flex; flex-direction: column; }
+.d3 .t { font-size: 20px; font-weight: 700; margin: 2px 0; }
+.d3 .s { font-size: 15px; }
+.d3 .side { display: flex; align-items: center; gap: 22px; }
+.d3 .m { font-size: 13px; color: var(--muted); }
+.d3 .go { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: var(--mint-soft); font-size: 20px; transition: background .2s; }
+.d3 button:hover .go { background: var(--mint); }
+
+/* 시안 4 — 큰 영어 글씨 (글자 중심, 사진 없음) */
+.d4 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.d4 button { background: var(--panel); padding: 40px 40px 36px; min-height: 260px; display: flex; flex-direction: column; transition: background .2s; }
+.d4 button:hover { background: #EFEFEF; }
+.d4 .big { font-family: 'Ciutadella', sans-serif; font-size: 56px; line-height: 1; color: #CFCFCF; letter-spacing: -.01em; }
+.d4 button:hover .big { color: var(--mint); }
+.d4 .t { font-size: 20px; font-weight: 700; margin: 18px 0 4px; }
+.d4 .s { font-size: 15px; }
+.d4 .row { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 22px; }
+.d4 .m { font-size: 13px; color: var(--muted); }
+.d4 .go { font-size: 18px; font-weight: 700; }
+
+/* 시안 5 — 둥근 칸 + 연민트 버튼 */
+.d5 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.d5 > div { background: var(--panel); border-radius: 14px; padding: 18px; display: grid; grid-template-columns: 150px 1fr; gap: 26px; align-items: center; }
+.d5 .pic { width: 150px; height: 150px; border-radius: 10px; overflow: hidden; }
+.d5 img { width: 100%; height: 100%; object-fit: cover; }
+.d5 .in { display: flex; flex-direction: column; padding-right: 10px; }
+.d5 .t { font-size: 20px; font-weight: 700; margin: 4px 0 4px; }
+.d5 .s { font-size: 15px; }
+.d5 .row { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+.d5 .m { font-size: 13px; color: var(--muted); }
+.d5 .go { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 22px; border-radius: 20px; background: var(--mint-soft); font-size: 15px; font-weight: 700; transition: background .2s; }
+.d5 .go:hover { background: var(--mint); }
+
+@media (max-width: 760px) {
+  .wrap { padding: 36px 18px 80px; }
+  .opt-desc { margin-left: 0; }
+  .sec-head h2 { font-size: 18px; }
+  .d1, .d2, .d4, .d5 { grid-template-columns: 1fr; }
+  .d1 button { height: 260px; }
+  .d1 .in { left: 22px; right: 22px; bottom: 22px; }
+  .d1 .t { font-size: 22px; }
+  .d2 { gap: 28px; }
+  .d3 button { grid-template-columns: 64px 1fr auto; gap: 14px; padding: 18px 2px; }
+  .d3 .pic { width: 64px; height: 64px; }
+  .d3 .side .m { display: none; }
+  .d3 .go { width: 40px; height: 40px; font-size: 16px; }
+  .d3 .t { font-size: 17px; }
+  .d3 .s { font-size: 14px; }
+  .d4 button { min-height: 0; padding: 28px 24px 24px; }
+  .d4 .big { font-size: 42px; }
+  .d5 > div { grid-template-columns: 96px 1fr; gap: 16px; padding: 14px; }
+  .d5 .pic { width: 96px; height: 96px; }
+  .d5 .go { height: 36px; padding: 0 18px; font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="page-head">
+    <small>Bean Finder</small>
+    <h1>원두 찾기 첫 화면 시안 5개</h1>
+    <p>지금 사이트는 그대로예요. 마음에 드는 번호를 알려 주시면 그 모양으로 바꿔 드려요.</p>
+  </div>
+
+  <!-- 시안 1 -->
+  <section class="opt">
+    <div class="opt-name"><span class="opt-num">1</span><b>큰 사진 위 흰 글씨</b></div>
+    <p class="opt-desc">사진을 칸 가득 크게 깔고, 그 위에 흰 글씨를 얹어요. 분위기가 가장 강해요.</p>
+    <div class="sec-head"><small>Bean Finder</small><h2>어떤 원두를 좋아하세요?</h2><p>스트레토가 취향에 맞는 원두를 추천해 드립니다.</p></div>
+    <div class="d1">
+      <button type="button"><img src="/img/game-entry-home.jpg" alt=""><div class="in"><span class="lab">For You</span><span class="t">개인 고객</span><span class="s">네 번의 게임으로 내 취향의 원두를 찾아요.</span><div class="row"><span class="m">약 30초</span><span class="go">start!</span></div></div></button>
+      <button type="button"><img src="/img/game-entry-cafe.jpg" alt=""><div class="in"><span class="lab">For Café</span><span class="t">카페 · 사업자</span><span class="s">다섯 번의 선택으로 매장 맞춤 원두 제안서를 받아요.</span><div class="row"><span class="m">약 30초</span><span class="go">start!</span></div></div></button>
+    </div>
+  </section>
+
+  <!-- 시안 2 -->
+  <section class="opt">
+    <div class="opt-name"><span class="opt-num">2</span><b>사진 위 · 글 아래</b></div>
+    <p class="opt-desc">회색 판 없이 흰 바탕에 가로 사진을 위에, 글을 아래에 둬요. 깔끔하고 가벼워요.</p>
+    <div class="sec-head"><small>Bean Finder</small><h2>어떤 원두를 좋아하세요?</h2><p>스트레토가 취향에 맞는 원두를 추천해 드립니다.</p></div>
+    <div class="d2">
+      <button type="button"><div class="pic"><img src="/img/game-entry-home.jpg" alt=""></div><div class="in"><span class="lab">For You</span><span class="t">개인 고객</span><span class="s">네 번의 게임으로 내 취향의 원두를 찾아요.</span><div class="row"><span class="go arrow">start!</span><span class="m">약 30초</span></div></div></button>
+      <button type="button"><div class="pic"><img src="/img/game-entry-cafe.jpg" alt=""></div><div class="in"><span class="lab">For Café</span><span class="t">카페 · 사업자</span><span class="s">다섯 번의 선택으로 매장 맞춤 원두 제안서를 받아요.</span><div class="row"><span class="go arrow">start!</span><span class="m">약 30초</span></div></div></button>
+    </div>
+  </section>
+
+  <!-- 시안 3 -->
+  <section class="opt">
+    <div class="opt-name"><span class="opt-num">3</span><b>가로 띠 두 줄</b></div>
+    <p class="opt-desc">두 게임을 위아래 한 줄씩 놓아요. 왼쪽 동그란 사진, 오른쪽 연민트 동그라미 화살표. 자리를 적게 차지해요.</p>
+    <div class="sec-head"><small>Bean Finder</small><h2>어떤 원두를 좋아하세요?</h2><p>스트레토가 취향에 맞는 원두를 추천해 드립니다.</p></div>
+    <div class="d3">
+      <button type="button"><span class="pic"><img src="/img/game-entry-home.jpg" alt=""></span><span class="in"><span class="lab">For You</span><span class="t">개인 고객</span><span class="s">네 번의 게임으로 내 취향의 원두를 찾아요.</span></span><span class="side"><span class="m">약 30초</span><span class="go">&#8594;</span></span></button>
+      <button type="button"><span class="pic"><img src="/img/game-entry-cafe.jpg" alt=""></span><span class="in"><span class="lab">For Café</span><span class="t">카페 · 사업자</span><span class="s">다섯 번의 선택으로 매장 맞춤 원두 제안서를 받아요.</span></span><span class="side"><span class="m">약 30초</span><span class="go">&#8594;</span></span></button>
+    </div>
+  </section>
+
+  <!-- 시안 4 -->
+  <section class="opt">
+    <div class="opt-name"><span class="opt-num">4</span><b>큰 영어 글씨</b></div>
+    <p class="opt-desc">사진을 빼고 큰 회색 영어(For You · For Café)로 꾸며요. 마우스를 올리면 영어가 민트로 바뀌어요.</p>
+    <div class="sec-head"><small>Bean Finder</small><h2>어떤 원두를 좋아하세요?</h2><p>스트레토가 취향에 맞는 원두를 추천해 드립니다.</p></div>
+    <div class="d4">
+      <button type="button"><span class="big">For You</span><span class="t">개인 고객</span><span class="s">네 번의 게임으로 내 취향의 원두를 찾아요.</span><span class="row"><span class="m">약 30초</span><span class="go arrow">start!</span></span></button>
+      <button type="button"><span class="big">For Café</span><span class="t">카페 · 사업자</span><span class="s">다섯 번의 선택으로 매장 맞춤 원두 제안서를 받아요.</span><span class="row"><span class="m">약 30초</span><span class="go arrow">start!</span></span></button>
+    </div>
+  </section>
+
+  <!-- 시안 5 -->
+  <section class="opt">
+    <div class="opt-name"><span class="opt-num">5</span><b>둥근 칸 + 연민트 버튼</b></div>
+    <p class="opt-desc">모서리가 둥근 회색 칸에 정사각 사진을 넣고, start!를 다른 버튼과 같은 연민트 버튼으로 만들어요.</p>
+    <div class="sec-head"><small>Bean Finder</small><h2>어떤 원두를 좋아하세요?</h2><p>스트레토가 취향에 맞는 원두를 추천해 드립니다.</p></div>
+    <div class="d5">
+      <div><span class="pic"><img src="/img/game-entry-home.jpg" alt=""></span><div class="in"><span class="lab">For You</span><span class="t">개인 고객</span><span class="s">네 번의 게임으로 내 취향의 원두를 찾아요.</span><div class="row"><button type="button" class="go">start!</button><span class="m">약 30초</span></div></div></div>
+      <div><span class="pic"><img src="/img/game-entry-cafe.jpg" alt=""></span><div class="in"><span class="lab">For Café</span><span class="t">카페 · 사업자</span><span class="s">다섯 번의 선택으로 매장 맞춤 원두 제안서를 받아요.</span><div class="row"><button type="button" class="go">start!</button><span class="m">약 30초</span></div></div></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>
