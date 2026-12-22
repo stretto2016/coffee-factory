@@ -4945,6 +4945,8 @@ a.manual-page:hover { transform: translateY(-3px); }
                 products.forEach(p => {
                     // 배합 재료 전용으로만 미러된 원두는 쇼핑몰 목록에 표시하지 않는다 (추천에만 사용)
                     if (p.shopVisible === false) return;
+                    // 스마트스토어에서 판매 종료한 원두는 원두 목록에서 뺀다 (12/23 회장님: 케냐 카구모 · 에티오피아 게뎁)
+                    if (/카구모|게뎁/.test(p.name || '')) return;
 
                     // [수정 1] 이미지가 없으면 기본 회색 이미지로 대체하는 코드 추가
                     const safeImageUrl = p.imageUrl ? p.imageUrl : 'https://placehold.co/400x400?text=No+Image';
